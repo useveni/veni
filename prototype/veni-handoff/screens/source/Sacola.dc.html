@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Veni · Sacola</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div style="position: relative; width: 100%; height: {{ rootH }}; overflow: hidden; background: #EEEAE2; font-family: Inter, 'Helvetica Neue', Arial, sans-serif; color: #2B2925">
+  <a href="Produto.dc.html" aria-label="Fechar sacola" style="position: absolute; inset: 0; background: rgba(22, 21, 19, 0.55)"></a>
+  <aside role="dialog" aria-modal="true" aria-labelledby="sacola-title" style="position: absolute; top: 0; right: 0; bottom: 0; width: {{ drawerW }}; background: #F8F6F1; box-shadow: 0 24px 48px rgba(28, 27, 25, 0.12); display: flex; flex-direction: column">
+    <div style="padding: 16px 24px 16px; border-bottom: 1px solid #D6D0C5; display: flex; justify-content: space-between; align-items: center">
+      <h2 id="sacola-title" style="margin: 0; font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: 28px; line-height: 1.15; color: #1C1B19">Sacola ({{ count }})</h2>
+      <a href="Produto.dc.html" aria-label="Fechar" style="width: 44px; height: 44px; margin-right: -10px; display: flex; align-items: center; justify-content: center; color: #1C1B19"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"></path></svg></a>
+    </div>
+
+    <div style="padding: 16px 24px; border-bottom: 1px solid #D6D0C5; display: flex; flex-direction: column; gap: 10px">
+      <p style="margin: 0; font-size: 13px; line-height: 1.4; color: #1C1B19">{{ shipText }}</p>
+      <div role="progressbar" aria-valuemin="0" aria-valuemax="249" aria-valuenow="{{ subtotalNum }}" aria-label="Progresso para frete grátis" style="height: 2px; background: #D6D0C5"><div style="height: 2px; width: {{ pct }}; background: #7A2A22"></div></div>
+    </div>
+
+    <div style="flex: 1; overflow-y: auto; padding: 0 24px; display: flex; flex-direction: column">
+      <sc-for list="{{ items }}" as="it" hint-placeholder-count="2">
+        <div style="display: flex; gap: 16px; padding: 20px 0; border-bottom: 1px solid #D6D0C5">
+          <div style="flex: none; width: 80px">
+            <dc-import name="ProductArt" kind="{{ it.kind }}" side="front" color="{{ it.color }}" stroke="{{ it.stroke }}" print="{{ it.print }}" title="{{ it.title }}" sub="" chest="{{ it.chest }}" hint-size="80px,100px"></dc-import>
+          </div>
+          <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px">
+            <div style="display: flex; justify-content: space-between; gap: 12px; align-items: baseline">
+              <h3 style="margin: 0; font-size: 15px; line-height: 1.35; font-weight: 500; color: #1C1B19">{{ it.name }}</h3>
+              <span style="font-size: 15px; font-weight: 500; color: #1C1B19; white-space: nowrap; font-variant-numeric: tabular-nums">{{ it.total }}</span>
+            </div>
+            <p style="margin: 0; font-size: 13px; color: #6E685E">{{ it.variant }}</p>
+            <div style="margin-top: 8px; display: flex; align-items: center; justify-content: space-between; gap: 12px">
+              <div role="group" aria-label="Quantidade" style="display: inline-flex; border: 1px solid #1C1B19">
+                <button type="button" aria-label="Diminuir" onClick="{{ it.dec }}" style="width: 40px; height: 40px; border: 0; background: transparent; color: #1C1B19; font-size: 18px; cursor: pointer">−</button>
+                <output aria-live="polite" style="min-width: 32px; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 500; color: #1C1B19">{{ it.qty }}</output>
+                <button type="button" aria-label="Aumentar" onClick="{{ it.inc }}" style="width: 40px; height: 40px; border: 0; background: transparent; color: #1C1B19; font-size: 18px; cursor: pointer">+</button>
+              </div>
+              <button type="button" onClick="{{ it.remove }}" style="min-height: 40px; padding: 0; border: 0; background: transparent; color: #1C1B19; font-family: Inter, Arial, sans-serif; font-size: 13px; text-decoration: underline; text-underline-offset: 3px; cursor: pointer">Remover</button>
+            </div>
+          </div>
+        </div>
+      </sc-for>
+
+      <sc-if value="{{ empty }}" hint-placeholder-val="{{ false }}">
+        <div style="padding: 48px 0; display: flex; flex-direction: column; gap: 16px; align-items: flex-start">
+          <p style="margin: 0; font-family: 'Instrument Serif', Georgia, serif; font-size: 24px; color: #1C1B19">Sua sacola está vazia.</p>
+          <a href="Colecao.dc.html" style="font-size: 14px; color: #1C1B19; text-underline-offset: 3px">Ver peças</a>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ showUpsell }}" hint-placeholder-val="{{ true }}">
+        <div style="margin: 20px 0; padding: 16px; background: #EEEAE2; display: flex; flex-direction: column; gap: 12px">
+          <p style="margin: 0; font-size: 12px; font-weight: 500; letter-spacing: 0.22em; text-transform: uppercase; color: #6E685E">Leve junto</p>
+          <div style="display: flex; gap: 12px; align-items: center">
+            <div style="flex: none; width: 56px"><dc-import name="ProductArt" kind="quadro" side="front" print="#7A2A22" title="Magnificat" sub="" bg="#E2DDD3" hint-size="56px,70px"></dc-import></div>
+            <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px">
+              <span style="font-size: 14px; font-weight: 500; color: #1C1B19">Quadro “Magnificat”</span>
+              <span style="font-size: 13px; color: #2B2925; font-variant-numeric: tabular-nums">A3 · R$ 119,90</span>
+            </div>
+            <button type="button" onClick="{{ addUpsell }}" style="flex: none; min-height: 40px; padding: 0 14px; border: 1px solid #1C1B19; background: transparent; color: #1C1B19; font-family: Inter, Arial, sans-serif; font-size: 13px; font-weight: 500; cursor: pointer">+ Adicionar</button>
+          </div>
+        </div>
+      </sc-if>
+    </div>
+
+    <div style="padding: 16px 24px 24px; border-top: 1px solid #D6D0C5; display: flex; flex-direction: column; gap: 14px">
+      <sc-if value="{{ couponClosed }}" hint-placeholder-val="{{ true }}">
+        <button type="button" onClick="{{ openCoupon }}" aria-expanded="false" style="align-self: flex-start; min-height: 32px; padding: 0; border: 0; background: transparent; color: #1C1B19; font-family: Inter, Arial, sans-serif; font-size: 13px; text-decoration: underline; text-underline-offset: 3px; cursor: pointer">Tem cupom?</button>
+      </sc-if>
+      <sc-if value="{{ couponOpen }}" hint-placeholder-val="{{ false }}">
+        <div style="display: flex; gap: 8px">
+          <label for="cupom" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Cupom</label>
+          <input id="cupom" placeholder="Código do cupom" style="flex: 1; min-width: 0; height: 44px; padding: 0 14px; border: 1px solid #1C1B19; border-radius: 0; background: #EEEAE2; color: #1C1B19; font-family: Inter, Arial, sans-serif; font-size: 16px; box-sizing: border-box">
+          <button type="button" style="height: 44px; padding: 0 16px; border: 1px solid #1C1B19; background: transparent; color: #1C1B19; font-family: Inter, Arial, sans-serif; font-size: 13px; font-weight: 500">Aplicar</button>
+        </div>
+      </sc-if>
+      <div style="display: flex; justify-content: space-between; align-items: baseline; font-size: 15px; color: #1C1B19">
+        <span>Subtotal</span>
+        <span style="font-size: 18px; font-weight: 500; font-variant-numeric: tabular-nums">{{ subtotal }}</span>
+      </div>
+      <p style="margin: 0; font-size: 13px; line-height: 1.45; color: #6E685E">No Pix, 5% de desconto no próximo passo. Frete calculado no pagamento.</p>
+      <a href="Checkout.dc.html" style="height: 52px; display: flex; align-items: center; justify-content: center; background: #1C1B19; color: #F8F6F1; text-decoration: none; font-size: 14px; font-weight: 500; letter-spacing: 0.08em">Ir para o pagamento</a>
+    </div>
+  </aside>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"mobile":{"editor":"boolean","default":false},"$preview":{"width":1280,"height":900}}'>
+class Component extends DCLogic {
+renderVals() {
+  const mobile = !!this.props.mobile;
+  const st = this.state || {};
+  const brl = (v) => { const [i, d] = v.toFixed(2).split('.'); return 'R$ ' + i.replace(/\B(?=(\d{3})+$)/g, '.') + ',' + d; };
+  const items = st.items ?? [
+    { id: 'sancte', name: 'Oversized “Veni Sancte”', variant: 'Off-white · G', unit: 139.9, qty: 1, kind: 'oversized', color: '#F3EFE7', stroke: '#C9C2B6', print: '#7A2A22', title: 'Veni, Sancte', chest: 'VENI SANCTE' },
+    { id: 'pax', name: 'Regular “Pax”', variant: 'Areia · M', unit: 99.9, qty: 1, kind: 'regular', color: '#CFC4B0', stroke: '#B9AE98', print: '#1C1B19', title: 'Pax', chest: 'pax' }
+  ];
+  const set = (next) => this.setState({ items: next });
+  const sub = items.reduce((s, it) => s + it.unit * it.qty, 0);
+  const left = Math.max(0, 249 - sub);
+  const count = items.reduce((s, it) => s + it.qty, 0);
+  const hasUpsell = items.some((it) => it.id === 'magnificat');
+  return {
+    rootH: mobile ? '844px' : '900px',
+    drawerW: mobile ? '100%' : '440px',
+    count: count,
+    items: items.map((it, i) => ({
+      ...it,
+      total: brl(it.unit * it.qty),
+      dec: () => set(items.map((x, j) => (j === i ? { ...x, qty: Math.max(1, x.qty - 1) } : x))),
+      inc: () => set(items.map((x, j) => (j === i ? { ...x, qty: Math.min(9, x.qty + 1) } : x))),
+      remove: () => set(items.filter((x, j) => j !== i))
+    })),
+    empty: items.length === 0,
+    subtotal: brl(sub),
+    subtotalNum: Math.round(sub),
+    pct: Math.min(100, (sub / 249) * 100).toFixed(1) + '%',
+    shipText: left > 0 ? 'Faltam ' + brl(left) + ' para frete grátis' : 'Frete grátis liberado',
+    showUpsell: !hasUpsell && items.length > 0,
+    addUpsell: () => set(items.concat([{ id: 'magnificat', name: 'Quadro “Magnificat”', variant: 'A3 · 29,7 × 42 cm', unit: 119.9, qty: 1, kind: 'quadro', print: '#7A2A22', title: 'Magnificat', chest: '' }])),
+    couponOpen: !!st.coupon,
+    couponClosed: !st.coupon,
+    openCoupon: () => this.setState({ coupon: true })
+  };
+}
+}
+</script>
+</body>
+</html>

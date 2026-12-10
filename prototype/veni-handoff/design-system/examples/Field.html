@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="pt-BR">
+<head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../components.css"><title>Field</title></head>
+<body style="margin:0; background: var(--bg)">
+<div class="vn-root" style="padding: 24px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px">
+  <div class="vn-field">
+    <label class="vn-field__label" for="email">E-mail</label>
+    <input class="vn-field__input" id="email" type="email" placeholder="voce@email.com" aria-describedby="email-help">
+    <span class="vn-field__help" id="email-help">Enviamos o rastreio do pedido por aqui.</span>
+  </div>
+  <div class="vn-field vn-field--error">
+    <label class="vn-field__label" for="cep">CEP</label>
+    <input class="vn-field__input" id="cep" inputmode="numeric" value="0123" aria-invalid="true" aria-describedby="cep-err">
+    <span class="vn-field__help" id="cep-err"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v6M12 16.5v.5"></path></svg>Digite um CEP com 8 números.</span>
+  </div>
+</div>
+</body>
+</html>

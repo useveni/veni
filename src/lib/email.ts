@@ -1,0 +1,73 @@
+import { formatBRL } from "@/lib/commerce";
+import type { OrderRecord } from "@/lib/orders-store";
+
+async function sendEmail(to: string, subject: string, html: string) {
+  const apiKey = process.env.RESEND_API_KEY;
+  const from = process.env.EMAIL_FROM || "Veni <pedidos@useveni.com.br>";
+
+  if (!apiKey) {
+    console.info(`[Email DEV] Para: ${to} | Assunto: ${subject}`);
+    return;
+  }
+
+  try {
+    await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${apiKey}`,
+      },
+      body: JSON.stringify({ from, to: [to], subject, html }),
+      signal: AbortSignal.timeout(8000),
+    });
+  } catch (err) {
+    console.error("[Email] Falha ao enviar e-mail:", err);
+  }
+}
+
+export async function sendOrderReceivedEmail(order: OrderRecord) {
+  const subject = `Pedido #${order.code} recebido · Veni`;
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://useveni.com.br";
+  const html = `
+    <div style="font-family: Inter, Arial, sans-serif; color: #2B2925; background: #EEEAE2; padding: 32px;">
+      <div style="max-width: 560px; margin: 0 auto; background: #F8F6F1; padding: 32px;">
+        <p style="font-family: Georgia, serif; letter-spacing: 0.34em; font-size: 20px; color: #1C1B19; margin: 0 0 24px;">VENI</p>
+        <h1 style="font-family: Georgia, serif; font-weight: 400; font-size: 32px; color: #1C1B19; margin: 0 0 12px;">Pedido recebido.</h1>
+        <p style="font-size: 15px; line-height: 1.6; margin: 0 0 20px;">
+          Recebemos o seu pedido <strong>#${order.code}</strong> no valor de <strong>${formatBRL(order.totals.total)}</strong>.
+          Assim que o pagamento for confirmado, sua peça entra em produção (3 a 5 dias úteis).
+        </p>
+        <p style="font-size: 14px; margin: 0;">
+          <a href="${siteUrl}/pedido/${order.code}" style="color: #1C1B19;">Ver detalhes do pedido</a> ·
+          <a href="${siteUrl}/rastrear?codigo=${order.code}" style="color: #1C1B19;">Acompanhar pedido</a>
+        </p>
+      </div>
+    </div>
+  `;
+  await sendEmail(order.customer.email, subject, html);
+}
+
+export async function sendTrackingEmail(order: OrderRecord) {
+  const subject = `Pedido #${order.code} enviado · Veni`;
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://useveni.com.br";
+  const html = `
+    <div style="font-family: Inter, Arial, sans-serif; color: #2B2925; background: #EEEAE2; padding: 32px;">
+      <div style="max-width: 560px; margin: 0 auto; background: #F8F6F1; padding: 32px;">
+        <p style="font-family: Georgia, serif; letter-spacing: 0.34em; font-size: 20px; color: #1C1B19; margin: 0 0 24px;">VENI</p>
+        <h1 style="font-family: Georgia, serif; font-weight: 400; font-size: 32px; color: #1C1B19; margin: 0 0 12px;">Pedido enviado.</h1>
+        <p style="font-size: 15px; line-height: 1.6; margin: 0 0 16px;">
+          O pedido <strong>#${order.code}</strong> foi postado${order.shipping.carrier ? ` via ${order.shipping.carrier}` : ""}.
+        </p>
+        ${
+          order.shipping.trackingCode
+            ? `<p style="font-size: 15px; margin: 0 0 20px;">Código de rastreio: <strong>${order.shipping.trackingCode}</strong></p>`
+            : ""
+        }
+        <p style="font-size: 14px; margin: 0;">
+          <a href="${siteUrl}/rastrear?codigo=${order.code}" style="color: #1C1B19;">Acompanhar entrega</a>
+        </p>
+      </div>
+    </div>
+  `;
+  await sendEmail(order.customer.email, subject, html);
+}

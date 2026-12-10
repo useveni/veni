@@ -1,0 +1,42 @@
+---
+description: Regras de design, conteúdo e acessibilidade da Veni (Design System Claustro)
+globs:
+alwaysApply: true
+---
+
+# Veni — regras do projeto
+
+Antes de criar ou alterar qualquer tela, leia `HANDOFF.md`. Para o visual, a fonte de verdade é `design-system/` e as referências ficam em `screens/source/` (como ler: `screens/README.md`).
+
+## Design System Claustro
+- Use sempre as variáveis de `design-system/tokens.css` (`var(--ink)`, `var(--space-6)`, `var(--font-serif)`). Nunca escreva hex solto, exceto cores de produto e o scrim `rgba(22, 21, 19, 0.55)`.
+- Temas: claro em `:root`; Noite com `data-theme="dark"` (faixa de anúncio, manifesto da home, rodapé).
+- Cantos retos (`--radius-none`) em botões, campos, cards, badges, imagens, gavetas e modais. `--radius-full` só em contador, rádio e pontos.
+- Bordas de 1px (`--hairline`) em `--border` organizam a página. Cards sem borda, sem sombra e sem fundo. Sombra (`--shadow-overlay`) só em gaveta, modal e menu.
+- `--accent` (#7A2A22) é a única cor de destaque: badge de coleção, traço do wordmark, hover de link, foco, erro. Abaixo de 5% da tela, nunca como fundo de seção.
+- `--stone` é para texto secundário e nunca vai sobre `--surface-sunken`.
+- Títulos, nomes de peça e citações em Instrument Serif; todo o resto em Inter. Itálico da serifa só em citação e numa palavra de ênfase.
+- Caixa-alta só em eyebrow (12px, 500, letter-spacing .22em), badge e wordmark. Botões em caixa de frase.
+- Preços com `font-variant-numeric: tabular-nums` e `Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' })`.
+- Container de 1280px; margem lateral de 40px no desktop e 20px no mobile; seções com 88–112px de respiro vertical.
+- Reaproveite as classes `vn-` de `design-system/components.css` ou recrie com o mesmo resultado.
+
+## Conteúdo
+- Português do Brasil, direto e calmo. Sem ponto de exclamação, sem emoji.
+- Proibido: “eleve sua fé”, “descubra o poder”, “transforme seu ambiente”, “qualidade incomparável”, “feito com amor e propósito”, “peça única que conta uma história”, “aproveite agora”, adjetivos vazios.
+- Latim ou citação bíblica: no máximo 1 por bloco, com referência (Jo 1, 39).
+- Não invente dados (medidas, prazos, políticas): use o que está em `data/catalogo.json` ou deixe `[pendente]`.
+
+## Regras de negócio
+- Pix: 5% sobre o subtotal de produtos (sem frete), arredondado para baixo ao centavo.
+- Cartão: até 3x sem juros.
+- Frete grátis a partir de R$ 249,00 de subtotal de produtos.
+- Prazo exibido = produção (3–5 dias úteis) + transporte.
+- Troca em até 7 dias após o recebimento.
+
+## Acessibilidade
+- Elementos nativos (`button`, `a`, `input` + `label`, `fieldset` + `legend`). Nada de `div` clicável.
+- Alvos de toque ≥ 44px; campos com fonte 16px.
+- Foco: `outline: 2px solid var(--focus-ring); outline-offset: 2px`.
+- Modal e gaveta: `role="dialog"`, `aria-modal`, foco preso, `Esc` fecha, foco volta ao gatilho.
+- Ícone sem texto com `aria-label`; contraste mínimo de 4.5:1.

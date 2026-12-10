@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Veni · Produto</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div style="width: 100%; background: #EEEAE2; color: #2B2925; font-family: Inter, 'Helvetica Neue', Arial, sans-serif">
+
+  <dc-import name="Navbar" mobile="{{ mobile }}" cart="{{ 2 }}" hint-size="100%,113px"></dc-import>
+
+  <main>
+    <div style="max-width: 1280px; margin: 0 auto; padding: 20px clamp(20px, 3.2vw, 40px) 0; box-sizing: border-box">
+      <nav aria-label="Você está em" style="font-size: 13px; color: #6E685E; display: flex; flex-wrap: wrap; gap: 8px"><a href="Home.dc.html" style="color: #6E685E; text-underline-offset: 3px">Início</a><span aria-hidden="true">/</span><a href="Colecao.dc.html" style="color: #6E685E; text-underline-offset: 3px">Oversized</a><span aria-hidden="true">/</span><span>Veni Sancte</span></nav>
+    </div>
+
+    <section style="max-width: 1280px; margin: 0 auto; padding: 20px clamp(20px, 3.2vw, 40px) clamp(56px, 6.9vw, 88px); box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 40px 56px">
+
+      <sc-if value="{{ desktop }}" hint-placeholder-val="{{ true }}">
+        <div aria-label="Fotos do produto" style="flex: 1 1 600px; min-width: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+          <dc-import name="ProductArt" kind="oversized" side="front" color="{{ cur.color }}" stroke="{{ cur.stroke }}" print="{{ cur.print }}" title="Veni, Sancte" sub="VEM, ESPÍRITO SANTO" chest="VENI SANCTE" hint-size="100%,420px"></dc-import>
+          <dc-import name="ProductArt" kind="oversized" side="back" color="{{ cur.color }}" stroke="{{ cur.stroke }}" print="{{ cur.print }}" title="Veni, Sancte" sub="VEM, ESPÍRITO SANTO" chest="VENI SANCTE" hint-size="100%,420px"></dc-import>
+          <div data-picture-slot style="width: 100%; aspect-ratio: 4 / 5; background: #E2DDD3; display: flex; align-items: center; justify-content: center; color: #2B2925; font-size: 13px">Detalhe da estampa e do tecido</div>
+          <div data-picture-slot style="width: 100%; aspect-ratio: 4 / 5; background: #E2DDD3; display: flex; align-items: center; justify-content: center; color: #2B2925; font-size: 13px">Vestida · modelo 1,78 m, veste G</div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ mobile }}" hint-placeholder-val="{{ false }}">
+        <div style="flex: 1 1 100%; min-width: 0; margin: 0 -20px; display: flex; flex-direction: column; gap: 12px">
+          <div aria-label="Fotos do produto" style="display: flex; gap: 8px; overflow-x: auto; padding: 0 20px; scroll-snap-type: x mandatory">
+            <div style="flex: none; width: 86%; scroll-snap-align: center"><dc-import name="ProductArt" kind="oversized" side="front" color="{{ cur.color }}" stroke="{{ cur.stroke }}" print="{{ cur.print }}" title="Veni, Sancte" sub="VEM, ESPÍRITO SANTO" chest="VENI SANCTE" hint-size="100%,420px"></dc-import></div>
+            <div style="flex: none; width: 86%; scroll-snap-align: center"><dc-import name="ProductArt" kind="oversized" side="back" color="{{ cur.color }}" stroke="{{ cur.stroke }}" print="{{ cur.print }}" title="Veni, Sancte" sub="VEM, ESPÍRITO SANTO" chest="VENI SANCTE" hint-size="100%,420px"></dc-import></div>
+            <div data-picture-slot style="flex: none; width: 86%; aspect-ratio: 4 / 5; background: #E2DDD3; display: flex; align-items: center; justify-content: center; color: #2B2925; font-size: 13px; scroll-snap-align: center">Detalhe da estampa</div>
+            <div data-picture-slot style="flex: none; width: 86%; aspect-ratio: 4 / 5; background: #E2DDD3; display: flex; align-items: center; justify-content: center; color: #2B2925; font-size: 13px; scroll-snap-align: center">Vestida · modelo 1,78 m, veste G</div>
+          </div>
+          <div aria-hidden="true" style="display: flex; justify-content: center; gap: 6px">
+            <span style="width: 16px; height: 2px; background: #1C1B19"></span>
+            <span style="width: 16px; height: 2px; background: #C9C2B6"></span>
+            <span style="width: 16px; height: 2px; background: #C9C2B6"></span>
+            <span style="width: 16px; height: 2px; background: #C9C2B6"></span>
+          </div>
+        </div>
+      </sc-if>
+
+      <div style="flex: 1 1 380px; max-width: 480px; min-width: 0; display: flex; flex-direction: column; gap: 28px">
+        <div style="display: flex; flex-direction: column; gap: 12px">
+          <p style="margin: 0; font-size: 12px; font-weight: 500; letter-spacing: 0.22em; text-transform: uppercase; color: #6E685E">Camiseta oversized</p>
+          <h1 style="margin: 0; font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: clamp(40px, 4.4vw, 56px); line-height: 1.02; letter-spacing: -0.01em; color: #1C1B19">Veni Sancte</h1>
+          <div style="display: flex; flex-direction: column; gap: 4px; margin-top: 4px">
+            <span style="font-size: 22px; font-weight: 500; color: #1C1B19; font-variant-numeric: tabular-nums">R$ 139,90</span>
+            <span style="font-size: 14px; line-height: 1.5; color: #6E685E; font-variant-numeric: tabular-nums">R$ 132,90 no Pix (5% OFF) · ou 3x de R$ 46,63 sem juros</span>
+          </div>
+        </div>
+
+        <fieldset style="border: 0; margin: 0; padding: 24px 0 0; border-top: 1px solid #D6D0C5; display: flex; flex-direction: column; gap: 12px">
+          <legend style="padding: 0; float: left; width: 100%; font-size: 13px; font-weight: 500; color: #1C1B19">Cor: <span style="font-weight: 400; color: #2B2925">{{ cur.label }}</span></legend>
+          <div style="display: flex; gap: 8px">
+            <sc-for list="{{ colors }}" as="c" hint-placeholder-count="3">
+              <sc-if value="{{ c.on }}" hint-placeholder-val="{{ false }}"><button type="button" aria-pressed="true" aria-label="{{ c.label }}" onClick="{{ c.pick }}" style="width: 44px; height: 44px; padding: 4px; border: 1px solid #1C1B19; background: transparent; display: flex; cursor: pointer"><span style="flex: 1; background: {{ c.color }}; border: 1px solid #C9C2B6"></span></button></sc-if>
+              <sc-if value="{{ c.off }}" hint-placeholder-val="{{ true }}"><button type="button" aria-pressed="false" aria-label="{{ c.label }}" onClick="{{ c.pick }}" style="width: 44px; height: 44px; padding: 4px; border: 1px solid transparent; background: transparent; display: flex; cursor: pointer"><span style="flex: 1; background: {{ c.color }}; border: 1px solid #C9C2B6"></span></button></sc-if>
+            </sc-for>
+          </div>
+        </fieldset>
+
+        <fieldset style="border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px">
+          <legend style="padding: 0; float: left; width: 100%; display: flex; justify-content: space-between; align-items: baseline; font-size: 13px; font-weight: 500; color: #1C1B19"><span>Tamanho{{ sizeSuffix }}</span><a href="TabelaMedidas.dc.html" style="font-weight: 400; color: #1C1B19; text-underline-offset: 3px">Tabela de medidas</a></legend>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px">
+            <sc-for list="{{ sizes }}" as="s" hint-placeholder-count="5">
+              <sc-if value="{{ s.on }}" hint-placeholder-val="{{ false }}"><button type="button" aria-pressed="true" onClick="{{ s.pick }}" style="min-width: 56px; height: 48px; padding: 0 12px; border: 1px solid #1C1B19; background: #1C1B19; color: #F8F6F1; font-family: Inter, Arial, sans-serif; font-size: 14px; font-weight: 500; cursor: pointer">{{ s.label }}</button></sc-if>
+              <sc-if value="{{ s.off }}" hint-placeholder-val="{{ true }}"><button type="button" aria-pressed="false" onClick="{{ s.pick }}" style="min-width: 56px; height: 48px; padding: 0 12px; border: 1px solid #6E685E; background: transparent; color: #1C1B19; font-family: Inter, Arial, sans-serif; font-size: 14px; font-weight: 500; cursor: pointer">{{ s.label }}</button></sc-if>
+            </sc-for>
+          </div>
+        </fieldset>
+
+        <div style="display: flex; flex-direction: column; gap: 10px">
+          <a href="Sacola.dc.html" style="width: 100%; height: 52px; display: flex; align-items: center; justify-content: center; gap: 10px; background: #1C1B19; color: #F8F6F1; text-decoration: none; font-size: 14px; font-weight: 500; letter-spacing: 0.08em"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8z"></path><path d="M9 8V6a3 3 0 0 1 6 0v2"></path></svg>Adicionar à sacola</a>
+          <p style="margin: 0; font-size: 13px; line-height: 1.45; color: #6E685E">Produzida depois do pedido, em 3 a 5 dias úteis.</p>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 10px">
+          <label for="cep-prod" style="font-size: 13px; font-weight: 500; color: #1C1B19">Frete e prazo</label>
+          <div style="display: flex; gap: 8px">
+            <input id="cep-prod" inputmode="numeric" value="01310-100" style="flex: 1; min-width: 0; height: 48px; padding: 0 16px; border: 1px solid #1C1B19; border-radius: 0; background: #F8F6F1; color: #1C1B19; font-family: Inter, Arial, sans-serif; font-size: 16px; box-sizing: border-box">
+            <button type="button" onClick="{{ calc }}" style="height: 48px; padding: 0 20px; border: 1px solid #1C1B19; background: transparent; color: #1C1B19; font-family: Inter, Arial, sans-serif; font-size: 14px; font-weight: 500; cursor: pointer">Calcular</button>
+          </div>
+          <sc-if value="{{ calculated }}" hint-placeholder-val="{{ true }}">
+            <div style="display: flex; justify-content: space-between; gap: 12px; padding: 14px 16px; background: #F8F6F1; font-size: 14px; line-height: 1.45">
+              <span style="color: #1C1B19">Chega entre 7 e 10 dias úteis</span>
+              <span style="font-weight: 500; color: #1C1B19; white-space: nowrap; font-variant-numeric: tabular-nums">R$ 18,90</span>
+            </div>
+            <p style="margin: 0; font-size: 13px; line-height: 1.45; color: #6E685E">O prazo já soma produção e transporte. Frete grátis acima de R$ 249,00.</p>
+          </sc-if>
+        </div>
+
+        <div style="border-top: 1px solid #D6D0C5">
+          <sc-for list="{{ acc }}" as="a" hint-placeholder-count="3">
+            <div style="border-bottom: 1px solid #D6D0C5">
+              <button type="button" onClick="{{ a.toggle }}" aria-expanded="{{ a.open }}" style="width: 100%; min-height: 56px; padding: 0; border: 0; background: transparent; color: #1C1B19; font-family: Inter, Arial, sans-serif; font-size: 15px; font-weight: 500; display: flex; align-items: center; justify-content: space-between; cursor: pointer; text-align: left">{{ a.title }}<span aria-hidden="true" style="font-size: 20px; font-weight: 300; width: 20px; text-align: center">{{ a.sign }}</span></button>
+              <sc-if value="{{ a.open }}" hint-placeholder-val="{{ false }}">
+                <p style="margin: 0; padding: 0 0 20px; font-size: 14px; line-height: 1.65; color: #2B2925">{{ a.body }}</p>
+              </sc-if>
+            </div>
+          </sc-for>
+        </div>
+
+        <a href="#" style="align-self: flex-start; min-height: 44px; display: inline-flex; align-items: center; gap: 8px; font-size: 14px; color: #1C1B19; text-underline-offset: 3px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19.1L4 20z"></path></svg>Dúvida sobre tamanho? Fale no WhatsApp</a>
+      </div>
+    </section>
+
+    <section aria-labelledby="combine" style="border-top: 1px solid #D6D0C5">
+      <div style="max-width: 1280px; margin: 0 auto; padding: clamp(56px, 6.9vw, 88px) clamp(20px, 3.2vw, 40px); box-sizing: border-box; display: flex; flex-direction: column; gap: 40px">
+        <h2 id="combine" style="margin: 0; font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: clamp(36px, 3.4vw, 44px); line-height: 1.05; color: #1C1B19">Combine com</h2>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 48px 32px">
+          <sc-for list="{{ combine }}" as="p" hint-placeholder-count="3">
+            <dc-import name="ProductCard" item="{{ p }}" mobile="{{ mobile }}" hint-size="100%,600px"></dc-import>
+          </sc-for>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <dc-import name="Footer" mobile="{{ mobile }}" hint-size="100%,420px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":2600}}'>
+class Component extends DCLogic {
+renderVals() {
+  const mobile = this.props.mobile ?? false;
+  const st = this.state || {};
+  const palette = {
+    off: { label: 'Off-white', color: '#F3EFE7', stroke: '#C9C2B6', print: '#7A2A22' },
+    preto: { label: 'Preto', color: '#1C1B19', stroke: '#1C1B19', print: '#EEEAE2' },
+    areia: { label: 'Areia', color: '#CFC4B0', stroke: '#B9AE98', print: '#1C1B19' }
+  };
+  const colorId = st.color ?? 'off';
+  const size = st.size ?? 'G';
+  const open = st.open ?? 0;
+  const accData = [
+    { title: 'Tecido e acabamento', body: '100% algodão, malha de 180 g/m². Modelagem ampla, com ombro caído e comprimento um pouco maior. Estampa em DTF, que acompanha o tecido sem endurecer. Lave do avesso em água fria, não use alvejante, seque à sombra e não passe o ferro sobre a estampa.' },
+    { title: 'Sobre a arte', body: 'Veni, Sancte Spiritus quer dizer “Vem, Espírito Santo”. É o começo da sequência de Pentecostes, cantada desde o século XIII. Nas costas, a frase em serifa; na frente, só o nome, pequeno, no peito.' },
+    { title: 'Produção, envio e trocas', body: 'Cada peça é produzida depois do seu pedido, em 3 a 5 dias úteis. O código de rastreio chega por e-mail assim que ela é postada. Você tem 7 dias depois de receber para trocar ou devolver.' }
+  ];
+  return {
+    mobile: mobile,
+    desktop: !mobile,
+    cur: palette[colorId],
+    colors: Object.keys(palette).map((k) => ({ ...palette[k], on: k === colorId, off: k !== colorId, pick: () => this.setState({ color: k }) })),
+    sizes: ['P', 'M', 'G', 'GG', 'XGG'].map((s) => ({ label: s, on: s === size, off: s !== size, pick: () => this.setState({ size: s }) })),
+    sizeSuffix: ': ' + size,
+    calculated: st.calculated ?? true,
+    calc: () => this.setState({ calculated: true }),
+    acc: accData.map((a, i) => ({ ...a, open: i === open, sign: i === open ? '−' : '+', toggle: () => this.setState({ open: i === open ? -1 : i }) })),
+    combine: [
+      { name: 'Regular “Pax”', type: 'Regular · 100% algodão · Areia', price: 'R$ 99,90', pix: 'R$ 94,90 no Pix · 3x de R$ 33,30', kind: 'regular', color: '#CFC4B0', stroke: '#B9AE98', print: '#1C1B19', title: 'Pax', sub: 'PAZ', chest: 'pax', badge: '', href: 'Produto.dc.html' },
+      { name: 'Quadro “Magnificat”', type: 'Pôster A3 · 29,7 × 42 cm', price: 'R$ 119,90', pix: 'R$ 113,90 no Pix · 3x de R$ 39,97', kind: 'quadro', print: '#7A2A22', title: 'Magnificat', sub: 'LC 1, 46', badge: 'Advento', badgeKind: 'accent', href: 'Produto.dc.html' },
+      { name: 'Oversized “Vem, e vê”', type: 'Oversized · 180g · Preto', price: 'R$ 139,90', pix: 'R$ 132,90 no Pix · 3x de R$ 46,63', kind: 'oversized', color: '#1C1B19', stroke: '#1C1B19', print: '#EEEAE2', title: 'Vinde e vede', sub: 'JO 1, 39', chest: 'VENI', badge: 'Novo', badgeKind: 'solid', href: 'Produto.dc.html' }
+    ]
+  };
+}
+}
+</script>
+</body>
+</html>

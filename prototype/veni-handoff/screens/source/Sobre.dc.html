@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Veni · Sobre</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div style="width: 100%; background: #EEEAE2; color: #2B2925; font-family: Inter, 'Helvetica Neue', Arial, sans-serif">
+
+  <dc-import name="Navbar" mobile="{{ mobile }}" cart="{{ 2 }}" hint-size="100%,113px"></dc-import>
+
+  <main style="padding: clamp(48px, 7.5vw, 96px) clamp(20px, 3.2vw, 40px) clamp(64px, 9.4vw, 120px)">
+    <article style="max-width: 640px; margin: 0 auto; display: flex; flex-direction: column; gap: 24px">
+      <p style="margin: 0; font-size: 12px; font-weight: 500; letter-spacing: 0.22em; text-transform: uppercase; color: #6E685E">Sobre</p>
+      <h1 style="margin: 0; font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: clamp(48px, 5.6vw, 72px); line-height: 1; letter-spacing: -0.015em; color: #1C1B19">Sobre a Veni</h1>
+      <p style="margin: 0; font-size: 19px; line-height: 1.6; color: #1C1B19; text-wrap: pretty">Veni é latim para “vem”. É a primeira palavra de orações antigas e um convite que não pede nada além de vir.</p>
+
+      <hr style="width: 100%; margin: 16px 0; border: 0; border-top: 1px solid #D6D0C5">
+
+      <h2 style="margin: 0; font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: 30px; line-height: 1.15; color: #1C1B19">O que fazemos</h2>
+      <p style="margin: 0; font-size: 17px; line-height: 1.7; text-wrap: pretty">Camisetas de algodão pesado, em modelagem oversized e regular, e quadros autorais em A3 e A4. As artes partem de orações, da liturgia e de gravuras antigas, com o mínimo de elementos possível: uma frase, um traço, espaço em volta.</p>
+
+      <h2 style="margin: 16px 0 0; font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: 30px; line-height: 1.15; color: #1C1B19">Como fazemos</h2>
+      <p style="margin: 0; font-size: 17px; line-height: 1.7; text-wrap: pretty">Tudo é produzido sob demanda no Brasil, depois do seu pedido. Isso leva de 3 a 5 dias úteis antes do envio, mas evita estoque parado e peças que nunca vão ser usadas.</p>
+      <p style="margin: 0; font-size: 17px; line-height: 1.7; text-wrap: pretty">Cada camiseta tem tabela de medidas em centímetros e foto vestida com a altura do modelo, para você escolher sem adivinhar.</p>
+
+      <blockquote style="margin: 24px 0; padding: 32px 0; border-top: 1px solid #D6D0C5; border-bottom: 1px solid #D6D0C5; display: flex; flex-direction: column; gap: 10px">
+        <p style="margin: 0; font-family: 'Instrument Serif', Georgia, serif; font-style: italic; font-size: 40px; line-height: 1.1; color: #1C1B19">“Vinde e vede.”</p>
+        <cite style="font-style: normal; font-size: 13px; color: #6E685E">Jo 1, 39</cite>
+      </blockquote>
+
+      <h2 style="margin: 0; font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: 30px; line-height: 1.15; color: #1C1B19">Fale com a gente</h2>
+      <p style="margin: 0; font-size: 17px; line-height: 1.7; text-wrap: pretty">Dúvidas de tamanho, pedidos ou parcerias: <a href="#" style="color: #1C1B19; text-underline-offset: 3px">WhatsApp [número]</a> ou <a href="#" style="color: #1C1B19; text-underline-offset: 3px">[e-mail de contato]</a>. No Instagram, estamos em <a href="#" style="color: #1C1B19; text-underline-offset: 3px">@usevenibr</a>.</p>
+    </article>
+  </main>
+
+  <dc-import name="Footer" mobile="{{ mobile }}" hint-size="100%,420px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"mobile":{"editor":"boolean","default":false},"$preview":{"width":1280,"height":1760}}'>
+class Component extends DCLogic {
+renderVals() { return { mobile: !!this.props.mobile }; }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Veni · Ilustração de produto</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div style="position: relative; width: 100%; aspect-ratio: 4 / 5; background: {{ bg }}; display: flex; align-items: center; justify-content: center; overflow: hidden; font-family: Inter, 'Helvetica Neue', Arial, sans-serif; color: #1C1B19">
+  <sc-if value="{{ teeFront }}" hint-placeholder-val="{{ true }}">
+    <svg viewBox="0 0 200 200" style="width: 78%" role="img" aria-label="{{ label }}"><path d="{{ path }}" fill="{{ color }}" stroke="{{ stroke }}" stroke-width="1"></path><text x="100" y="74" text-anchor="middle" font-family="Instrument Serif, Georgia, serif" font-size="7" letter-spacing="2.4" fill="{{ print }}">{{ chest }}</text></svg>
+  </sc-if>
+  <sc-if value="{{ teeBack }}" hint-placeholder-val="{{ false }}">
+    <svg viewBox="0 0 200 200" style="width: 78%" role="img" aria-label="{{ label }}"><path d="{{ path }}" fill="{{ color }}" stroke="{{ stroke }}" stroke-width="1"></path><line x1="100" y1="60" x2="100" y2="84" stroke="{{ print }}" stroke-width="0.8"></line><text x="100" y="108" text-anchor="middle" font-family="Instrument Serif, Georgia, serif" font-style="italic" font-size="21" fill="{{ print }}">{{ title }}</text><text x="100" y="124" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="5" letter-spacing="1.6" fill="{{ print }}">{{ sub }}</text></svg>
+  </sc-if>
+  <sc-if value="{{ frameFront }}" hint-placeholder-val="{{ false }}">
+    <svg viewBox="0 0 200 250" style="width: 100%; height: 100%" role="img" aria-label="{{ label }}"><rect x="44" y="38" width="112" height="150" fill="#2B2925"></rect><rect x="52" y="46" width="96" height="134" fill="#F8F6F1"></rect><line x1="100" y1="80" x2="100" y2="112" stroke="{{ print }}" stroke-width="0.8"></line><text x="100" y="134" text-anchor="middle" font-family="Instrument Serif, Georgia, serif" font-style="italic" font-size="14" fill="#1C1B19">{{ title }}</text><text x="100" y="146" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="4" letter-spacing="1.4" fill="#6E685E">{{ sub }}</text></svg>
+  </sc-if>
+  <sc-if value="{{ frameBack }}" hint-placeholder-val="{{ false }}">
+    <svg viewBox="0 0 200 250" style="width: 100%; height: 100%" role="img" aria-label="{{ label }}"><line x1="0" y1="204" x2="200" y2="204" stroke="#C9C2B6" stroke-width="0.8"></line><rect x="74" y="52" width="52" height="70" fill="#2B2925"></rect><rect x="78" y="56" width="44" height="62" fill="#F8F6F1"></rect><line x1="100" y1="70" x2="100" y2="86" stroke="{{ print }}" stroke-width="0.6"></line><text x="100" y="98" text-anchor="middle" font-family="Instrument Serif, Georgia, serif" font-style="italic" font-size="6.5" fill="#1C1B19">{{ title }}</text><rect x="62" y="166" width="76" height="4" fill="#6E685E"></rect><line x1="68" y1="170" x2="66" y2="204" stroke="#6E685E" stroke-width="1.2"></line><line x1="132" y1="170" x2="134" y2="204" stroke="#6E685E" stroke-width="1.2"></line><rect x="88" y="150" width="10" height="16" fill="#C9C2B6"></rect></svg>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"kind":{"editor":"enum","options":["oversized","regular","quadro"],"default":"oversized"},"side":{"editor":"enum","options":["front","back"],"default":"front"},"color":{"editor":"color","default":"#F3EFE7"},"print":{"editor":"color","default":"#7A2A22"},"stroke":{"editor":null},"title":{"editor":null},"sub":{"editor":null},"chest":{"editor":null},"bg":{"editor":null},"$preview":{"width":400,"height":500}}'>
+class Component extends DCLogic {
+renderVals() {
+  const p = this.props;
+  const kind = p.kind ?? 'oversized';
+  const side = p.side ?? 'front';
+  const isTee = kind !== 'quadro';
+  const back = side === 'back';
+  const paths = {
+    oversized: ['M58 34 L84 24 C90 34 110 34 116 24 L142 34 L184 66 L166 98 L146 88 L146 178 L54 178 L54 88 L34 98 L16 66 Z', 'M58 34 L84 24 C92 28 108 28 116 24 L142 34 L184 66 L166 98 L146 88 L146 178 L54 178 L54 88 L34 98 L16 66 Z'],
+    regular: ['M66 34 L88 26 C93 36 107 36 112 26 L134 34 L170 60 L156 86 L138 78 L138 178 L62 178 L62 78 L44 86 L30 60 Z', 'M66 34 L88 26 C94 30 106 30 112 26 L134 34 L170 60 L156 86 L138 78 L138 178 L62 178 L62 78 L44 86 L30 60 Z']
+  };
+  const title = p.title ?? 'Veni, Sancte';
+  return {
+    bg: p.bg ?? '#E2DDD3',
+    teeFront: isTee && !back,
+    teeBack: isTee && back,
+    frameFront: !isTee && !back,
+    frameBack: !isTee && back,
+    path: isTee ? paths[kind === 'regular' ? 'regular' : 'oversized'][back ? 1 : 0] : '',
+    color: p.color ?? '#F3EFE7',
+    stroke: p.stroke ?? '#C9C2B6',
+    print: p.print ?? '#7A2A22',
+    title: title,
+    sub: p.sub ?? 'VEM, ESPÍRITO SANTO',
+    chest: p.chest ?? 'VENI',
+    label: (isTee ? (back ? 'Costas da camiseta com a arte ' : 'Frente da camiseta ') : (back ? 'Quadro na parede: ' : 'Quadro ')) + title
+  };
+}
+}
+</script>
+</body>
+</html>

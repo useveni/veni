@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Veni · Rastrear pedido</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div style="width: 100%; background: #EEEAE2; color: #2B2925; font-family: Inter, 'Helvetica Neue', Arial, sans-serif">
+
+  <dc-import name="Navbar" mobile="{{ mobile }}" cart="{{ 0 }}" hint-size="100%,113px"></dc-import>
+
+  <main style="max-width: 960px; margin: 0 auto; padding: clamp(40px, 6.2vw, 80px) clamp(20px, 3.2vw, 40px) clamp(64px, 8.7vw, 112px); box-sizing: border-box; display: flex; flex-direction: column; gap: 40px">
+    <header style="display: flex; flex-direction: column; gap: 14px">
+      <h1 style="margin: 0; font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: clamp(44px, 5vw, 64px); line-height: 1; letter-spacing: -0.01em; color: #1C1B19">Rastrear pedido</h1>
+      <p style="margin: 0; font-size: 16px; line-height: 1.6; max-width: 560px">Use o número do pedido (está no e-mail de confirmação) e o e-mail ou CPF da compra.</p>
+    </header>
+
+    <form style="display: flex; flex-wrap: wrap; align-items: flex-end; gap: 16px">
+      <div style="flex: 1 1 220px; display: flex; flex-direction: column; gap: 8px"><label for="num-ped" style="font-size: 13px; font-weight: 500; color: #1C1B19">Número do pedido</label><input id="num-ped" value="VN-1042" style="height: 48px; padding: 0 14px; border: 1px solid #1C1B19; border-radius: 0; background: #F8F6F1; color: #1C1B19; font-family: Inter, Arial, sans-serif; font-size: 16px; box-sizing: border-box; width: 100%"></div>
+      <div style="flex: 1 1 260px; display: flex; flex-direction: column; gap: 8px"><label for="id-ped" style="font-size: 13px; font-weight: 500; color: #1C1B19">E-mail ou CPF</label><input id="id-ped" value="[e-mail da compra]" style="height: 48px; padding: 0 14px; border: 1px solid #1C1B19; border-radius: 0; background: #F8F6F1; color: #1C1B19; font-family: Inter, Arial, sans-serif; font-size: 16px; box-sizing: border-box; width: 100%"></div>
+      <button type="button" style="flex: 1 1 140px; max-width: {{ btnMax }}; height: 48px; padding: 0 28px; border: 1px solid #1C1B19; background: #1C1B19; color: #F8F6F1; font-family: Inter, Arial, sans-serif; font-size: 14px; font-weight: 500; letter-spacing: 0.08em; cursor: pointer">Buscar</button>
+    </form>
+
+    <section aria-labelledby="res" style="background: #F8F6F1; padding: clamp(24px, 3.2vw, 40px); display: flex; flex-direction: column; gap: 32px">
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px 24px">
+        <h2 id="res" style="margin: 0; font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: 32px; line-height: 1.1; color: #1C1B19">Pedido #VN-1042</h2>
+        <span style="font-size: 14px; color: #2B2925">Previsão de entrega: <strong style="font-weight: 500; color: #1C1B19">entre [dd/mm] e [dd/mm]</strong></span>
+      </div>
+
+      <sc-if value="{{ desktop }}" hint-placeholder-val="{{ true }}">
+        <ol aria-label="Andamento" style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr))">
+          <sc-for list="{{ steps }}" as="s" hint-placeholder-count="4">
+            <li style="display: flex; flex-direction: column; gap: 14px">
+              <div style="display: flex; align-items: center">
+                <sc-if value="{{ s.done }}" hint-placeholder-val="{{ true }}"><span aria-hidden="true" style="flex: none; width: 24px; height: 24px; border-radius: 9999px; background: #1C1B19; color: #F8F6F1; display: flex; align-items: center; justify-content: center"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12l5 5 9-10"></path></svg></span></sc-if>
+                <sc-if value="{{ s.current }}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="flex: none; width: 24px; height: 24px; border-radius: 9999px; border: 2px solid #7A2A22; box-sizing: border-box; display: flex; align-items: center; justify-content: center"><span style="width: 10px; height: 10px; border-radius: 9999px; background: #7A2A22"></span></span></sc-if>
+                <sc-if value="{{ s.pending }}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="flex: none; width: 24px; height: 24px; border-radius: 9999px; border: 1px solid #6E685E; box-sizing: border-box"></span></sc-if>
+                <sc-if value="{{ s.lineDark }}" hint-placeholder-val="{{ true }}"><span style="flex: 1; height: 1px; background: #1C1B19"></span></sc-if>
+                <sc-if value="{{ s.lineLight }}" hint-placeholder-val="{{ false }}"><span style="flex: 1; height: 1px; background: #C9C2B6"></span></sc-if>
+              </div>
+              <div style="display: flex; flex-direction: column; gap: 4px; padding-right: 16px">
+                <span style="font-size: 15px; font-weight: 500; color: #1C1B19">{{ s.label }}</span>
+                <span style="font-size: 13px; line-height: 1.4; color: #6E685E">{{ s.detail }}</span>
+              </div>
+            </li>
+          </sc-for>
+        </ol>
+      </sc-if>
+
+      <sc-if value="{{ mobile }}" hint-placeholder-val="{{ false }}">
+        <ol aria-label="Andamento" style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column">
+          <sc-for list="{{ steps }}" as="s" hint-placeholder-count="4">
+            <li style="display: flex; gap: 16px">
+              <div style="flex: none; width: 24px; display: flex; flex-direction: column; align-items: center">
+                <sc-if value="{{ s.done }}" hint-placeholder-val="{{ true }}"><span aria-hidden="true" style="flex: none; width: 24px; height: 24px; border-radius: 9999px; background: #1C1B19; color: #F8F6F1; display: flex; align-items: center; justify-content: center"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12l5 5 9-10"></path></svg></span></sc-if>
+                <sc-if value="{{ s.current }}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="flex: none; width: 24px; height: 24px; border-radius: 9999px; border: 2px solid #7A2A22; box-sizing: border-box; display: flex; align-items: center; justify-content: center"><span style="width: 10px; height: 10px; border-radius: 9999px; background: #7A2A22"></span></span></sc-if>
+                <sc-if value="{{ s.pending }}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="flex: none; width: 24px; height: 24px; border-radius: 9999px; border: 1px solid #6E685E; box-sizing: border-box"></span></sc-if>
+                <sc-if value="{{ s.lineDark }}" hint-placeholder-val="{{ true }}"><span style="flex: 1; width: 1px; min-height: 36px; background: #1C1B19"></span></sc-if>
+                <sc-if value="{{ s.lineLight }}" hint-placeholder-val="{{ false }}"><span style="flex: 1; width: 1px; min-height: 36px; background: #C9C2B6"></span></sc-if>
+              </div>
+              <div style="display: flex; flex-direction: column; gap: 4px; padding: 2px 0 24px">
+                <span style="font-size: 15px; font-weight: 500; color: #1C1B19">{{ s.label }}</span>
+                <span style="font-size: 13px; line-height: 1.4; color: #6E685E">{{ s.detail }}</span>
+              </div>
+            </li>
+          </sc-for>
+        </ol>
+      </sc-if>
+
+      <div style="padding-top: 24px; border-top: 1px solid #D6D0C5; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+        <div style="display: flex; flex-direction: column; gap: 4px">
+          <span style="font-size: 13px; color: #6E685E">Código de rastreio</span>
+          <span style="font-size: 18px; font-weight: 500; letter-spacing: 0.06em; color: #1C1B19; font-variant-numeric: tabular-nums">[AA000000000BR]</span>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px">
+          <button type="button" onClick="{{ copy }}" style="height: 44px; padding: 0 20px; border: 1px solid #1C1B19; background: transparent; color: #1C1B19; font-family: Inter, Arial, sans-serif; font-size: 14px; font-weight: 500; cursor: pointer; display: inline-flex; align-items: center; gap: 8px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="8" y="8" width="12" height="12"></rect><path d="M4 16V4h12"></path></svg>{{ copyLabel }}</button>
+          <a href="#" style="font-size: 14px; color: #1C1B19; text-underline-offset: 3px">Ver na transportadora</a>
+        </div>
+      </div>
+    </section>
+
+    <p style="margin: 0; font-size: 14px; line-height: 1.6; color: #2B2925">Algo errado com a entrega? <a href="#" style="color: #1C1B19; text-underline-offset: 3px">Fale no WhatsApp</a> com o número do pedido.</p>
+  </main>
+
+  <dc-import name="Footer" mobile="{{ mobile }}" hint-size="100%,420px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"mobile":{"editor":"boolean","default":false},"$preview":{"width":1280,"height":1480}}'>
+class Component extends DCLogic {
+renderVals() {
+  const mobile = !!this.props.mobile;
+  const copied = !!(this.state && this.state.copied);
+  const raw = [
+    { label: 'Confirmado', detail: 'Pagamento aprovado · [dd/mm]' },
+    { label: 'Em produção', detail: 'Peça produzida · [dd/mm]' },
+    { label: 'Enviado', detail: 'Postado · [dd/mm]' },
+    { label: 'Entregue', detail: 'Previsto até [dd/mm]' }
+  ];
+  const cur = 2;
+  return {
+    mobile: mobile,
+    desktop: !mobile,
+    btnMax: mobile ? '100%' : '160px',
+    steps: raw.map((s, i) => ({ ...s, done: i < cur, current: i === cur, pending: i > cur, lineDark: i < cur, lineLight: i >= cur && i < raw.length - 1 })),
+    copyLabel: copied ? 'Copiado' : 'Copiar',
+    copy: () => this.setState({ copied: true })
+  };
+}
+}
+</script>
+</body>
+</html>

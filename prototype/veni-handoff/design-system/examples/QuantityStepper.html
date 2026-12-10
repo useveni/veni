@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="pt-BR">
+<head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../components.css"><title>QuantityStepper</title></head>
+<body style="margin:0; background: var(--bg)">
+<div class="vn-root" style="padding: 24px; display: flex; align-items: center; gap: 16px">
+  <div class="vn-qty" role="group" aria-label="Quantidade">
+    <button type="button" aria-label="Diminuir" id="minus">−</button>
+    <output aria-live="polite" id="val">1</output>
+    <button type="button" aria-label="Aumentar" id="plus">+</button>
+  </div>
+  <a href="#" style="font-size: 13px">Remover</a>
+</div>
+<script>
+  (function () {
+    var n = 1, out = document.getElementById('val');
+    document.getElementById('minus').addEventListener('click', function () { n = Math.max(1, n - 1); out.textContent = n; });
+    document.getElementById('plus').addEventListener('click', function () { n = Math.min(9, n + 1); out.textContent = n; });
+  })();
+</script>
+</body>
+</html>

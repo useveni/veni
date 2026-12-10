@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Veni · Home</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div style="width: 100%; background: #EEEAE2; color: #2B2925; font-family: Inter, 'Helvetica Neue', Arial, sans-serif">
+
+  <dc-import name="Navbar" mobile="{{ mobile }}" cart="{{ 2 }}" hint-size="100%,113px"></dc-import>
+
+  <main>
+    <section aria-labelledby="hero-title" style="max-width: 1280px; margin: 0 auto; padding: clamp(40px, 8vw, 112px) clamp(20px, 3.2vw, 40px); box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: flex-end; gap: clamp(32px, 4.4vw, 56px)">
+      <div style="flex: 1 1 420px; display: flex; flex-direction: column; gap: 28px; padding-bottom: 8px">
+        <p style="margin: 0; font-size: 12px; line-height: 1.3; font-weight: 500; letter-spacing: 0.22em; text-transform: uppercase; color: #6E685E">Coleção de Advento</p>
+        <h1 id="hero-title" style="margin: 0; font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: clamp(64px, 10.3vw, 132px); line-height: 0.92; letter-spacing: -0.02em; color: #1C1B19">Vem, e <em>vê.</em></h1>
+        <p style="margin: 0; max-width: 440px; font-size: 18px; line-height: 1.6; text-wrap: pretty">Camisetas de algodão pesado e quadros autorais com arte cristã, feitos sob demanda no Brasil.</p>
+        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px">
+          <a href="Colecao.dc.html" style="min-height: 52px; padding: 0 32px; display: inline-flex; align-items: center; background: #1C1B19; color: #F8F6F1; text-decoration: none; font-size: 14px; font-weight: 500; letter-spacing: 0.08em">Ver peças</a>
+          <a href="Colecao.dc.html" style="min-height: 44px; display: inline-flex; align-items: center; color: #1C1B19; font-size: 14px; font-weight: 500; letter-spacing: 0.08em; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px">Quadros</a>
+        </div>
+      </div>
+      <figure style="flex: 1 1 460px; margin: 0; display: flex; flex-direction: column; gap: 12px">
+        <div data-picture-slot style="width: 100%; aspect-ratio: 4 / 5; background: #DDD7CC; display: flex; align-items: center; justify-content: center; color: #2B2925; font-size: 13px">Foto editorial · peça vestida, luz natural</div>
+        <figcaption style="display: flex; justify-content: space-between; gap: 12px; font-size: 12px; line-height: 1.4; color: #6E685E"><span>Oversized “Vem, e vê” · Preto</span><span>Jo 1, 39</span></figcaption>
+      </figure>
+    </section>
+
+    <section aria-labelledby="destaques" style="border-top: 1px solid #D6D0C5">
+      <div style="max-width: 1280px; margin: 0 auto; padding: clamp(56px, 6.9vw, 88px) clamp(20px, 3.2vw, 40px); box-sizing: border-box; display: flex; flex-direction: column; gap: 40px">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px">
+          <h2 id="destaques" style="margin: 0; font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: clamp(36px, 3.4vw, 44px); line-height: 1.05; color: #1C1B19">Destaques</h2>
+          <a href="Colecao.dc.html" style="font-size: 14px; color: #1C1B19; text-underline-offset: 3px">Ver todas as peças</a>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 48px 32px">
+          <sc-for list="{{ featured }}" as="p" hint-placeholder-count="3">
+            <dc-import name="ProductCard" item="{{ p }}" force-hover="{{ p.hover }}" mobile="{{ mobile }}" hint-size="100%,600px"></dc-import>
+          </sc-for>
+        </div>
+      </div>
+    </section>
+
+    <section aria-label="Categorias" style="max-width: 1280px; margin: 0 auto; padding: 0 clamp(20px, 3.2vw, 40px) clamp(56px, 6.9vw, 88px); box-sizing: border-box; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(440px, 100%), 1fr)); gap: 48px 32px">
+      <article style="display: flex; flex-direction: column; gap: 20px">
+        <div data-picture-slot style="width: 100%; aspect-ratio: 4 / 3; background: #DDD7CC; display: flex; align-items: center; justify-content: center; color: #2B2925; font-size: 13px">Foto · camisetas dobradas sobre madeira clara</div>
+        <div style="display: flex; flex-direction: column; gap: 10px">
+          <p style="margin: 0; font-size: 12px; font-weight: 500; letter-spacing: 0.22em; text-transform: uppercase; color: #6E685E">Vestuário</p>
+          <h3 style="margin: 0; font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: 32px; line-height: 1.1; color: #1C1B19">Oversized e regular</h3>
+          <p style="margin: 0; font-size: 16px; line-height: 1.6; max-width: 460px">Algodão pesado, caimento amplo ou tradicional. Do P ao XGG, com medidas em centímetros em cada peça.</p>
+          <a href="Colecao.dc.html" style="align-self: flex-start; margin-top: 4px; min-height: 44px; display: inline-flex; align-items: center; font-size: 14px; color: #1C1B19; text-underline-offset: 3px">Ver vestuário</a>
+        </div>
+      </article>
+      <article style="display: flex; flex-direction: column; gap: 20px">
+        <div data-picture-slot style="width: 100%; aspect-ratio: 4 / 3; background: #DDD7CC; display: flex; align-items: center; justify-content: center; color: #2B2925; font-size: 13px">Foto · quadro na parede de cal, cadeira ao lado</div>
+        <div style="display: flex; flex-direction: column; gap: 10px">
+          <p style="margin: 0; font-size: 12px; font-weight: 500; letter-spacing: 0.22em; text-transform: uppercase; color: #6E685E">Quadros</p>
+          <h3 style="margin: 0; font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: 32px; line-height: 1.1; color: #1C1B19">Pôsteres e molduras</h3>
+          <p style="margin: 0; font-size: 16px; line-height: 1.6; max-width: 460px">Artes autorais em A3 e A4, impressas sob demanda. Com ou sem moldura, prontas para a parede.</p>
+          <a href="Colecao.dc.html" style="align-self: flex-start; margin-top: 4px; min-height: 44px; display: inline-flex; align-items: center; font-size: 14px; color: #1C1B19; text-underline-offset: 3px">Ver quadros</a>
+        </div>
+      </article>
+    </section>
+
+    <section aria-labelledby="manifesto" style="background: #161513; color: #E6E1D7">
+      <div style="max-width: 1280px; margin: 0 auto; padding: clamp(64px, 8.7vw, 112px) clamp(20px, 3.2vw, 40px); box-sizing: border-box; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: 32px 56px; align-items: start">
+        <div style="display: flex; flex-direction: column; gap: 16px">
+          <p style="margin: 0; font-size: 12px; font-weight: 500; letter-spacing: 0.22em; text-transform: uppercase; color: #A9A296">Sobre o nome</p>
+          <h2 id="manifesto" style="margin: 0; font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: clamp(36px, 3.8vw, 48px); line-height: 1.1; color: #F8F6F1">Veni quer dizer “vem”. Só isso, e já é muito.</h2>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 20px; padding-top: 4px">
+          <p style="margin: 0; font-size: 17px; line-height: 1.7; max-width: 560px; text-wrap: pretty">É a primeira palavra de orações antigas, como o <em>Veni, Sancte Spiritus</em>. A gente gosta dela porque convida sem empurrar. Fazemos roupas e quadros para levar esse convite para o dia a dia, sem barulho.</p>
+          <a href="Sobre.dc.html" style="align-self: flex-start; min-height: 44px; display: inline-flex; align-items: center; font-size: 14px; color: #F8F6F1; text-underline-offset: 3px">Ler mais</a>
+        </div>
+      </div>
+    </section>
+
+    <section aria-label="Como funciona a compra" style="max-width: 1280px; margin: 0 auto; padding: clamp(48px, 6.9vw, 88px) clamp(20px, 3.2vw, 40px); box-sizing: border-box">
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 1px; background: #D6D0C5; border: 1px solid #D6D0C5">
+        <div style="background: #EEEAE2; padding: 32px; display: flex; flex-direction: column; gap: 12px">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1C1B19" stroke-width="1.4" aria-hidden="true"><path d="M3 9l3-5h12l3 5"></path><path d="M3 9v11h18V9"></path><path d="M8 13h8"></path></svg>
+          <h3 style="margin: 0; font-size: 16px; font-weight: 500; color: #1C1B19">Algodão pesado e medidas reais</h3>
+          <p style="margin: 0; font-size: 14px; line-height: 1.55; color: #6E685E">Cada peça tem tabela em centímetros e foto vestida com a altura do modelo.</p>
+        </div>
+        <div style="background: #EEEAE2; padding: 32px; display: flex; flex-direction: column; gap: 12px">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1C1B19" stroke-width="1.4" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>
+          <h3 style="margin: 0; font-size: 16px; font-weight: 500; color: #1C1B19">Produzido sob demanda no Brasil</h3>
+          <p style="margin: 0; font-size: 14px; line-height: 1.55; color: #6E685E">Sua peça entra em produção depois do pedido: 3 a 5 dias úteis, mais o transporte.</p>
+        </div>
+        <div style="background: #EEEAE2; padding: 32px; display: flex; flex-direction: column; gap: 12px">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1C1B19" stroke-width="1.4" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5.3L20 9"></path><path d="M20 4v5h-5"></path><path d="M20 12a8 8 0 0 1-14 5.3L4 15"></path><path d="M4 20v-5h5"></path></svg>
+          <h3 style="margin: 0; font-size: 16px; font-weight: 500; color: #1C1B19">Primeira troca simples</h3>
+          <p style="margin: 0; font-size: 14px; line-height: 1.55; color: #6E685E">Não serviu? Você tem até 7 dias depois de receber para pedir a troca.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <dc-import name="Footer" mobile="{{ mobile }}" hint-size="100%,420px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":3860}}'>
+class Component extends DCLogic {
+renderVals() {
+  return {
+    mobile: this.props.mobile ?? false,
+    featured: [
+      { name: 'Oversized “Vem, e vê”', type: 'Oversized · 180g · Preto', price: 'R$ 139,90', pix: 'R$ 132,90 no Pix · 3x de R$ 46,63', kind: 'oversized', color: '#1C1B19', stroke: '#1C1B19', print: '#EEEAE2', title: 'Vinde e vede', sub: 'JO 1, 39', chest: 'VENI', badge: 'Novo', badgeKind: 'solid', href: 'Produto.dc.html', hover: false },
+      { name: 'Oversized “Veni Sancte”', type: 'Oversized · 180g · Off-white', price: 'R$ 139,90', pix: 'R$ 132,90 no Pix · 3x de R$ 46,63', kind: 'oversized', color: '#F3EFE7', stroke: '#C9C2B6', print: '#7A2A22', title: 'Veni, Sancte', sub: 'VEM, ESPÍRITO SANTO', chest: 'VENI SANCTE', badge: '', href: 'Produto.dc.html', hover: true },
+      { name: 'Quadro “Magnificat”', type: 'Pôster A3 · 29,7 × 42 cm', price: 'R$ 119,90', pix: 'R$ 113,90 no Pix · 3x de R$ 39,97', kind: 'quadro', print: '#7A2A22', title: 'Magnificat', sub: 'LC 1, 46', badge: 'Advento', badgeKind: 'accent', href: 'Produto.dc.html', hover: false }
+    ]
+  };
+}
+}
+</script>
+</body>
+</html>

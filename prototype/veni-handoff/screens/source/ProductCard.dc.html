@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Veni · ProductCard</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<article style="width: 100%; display: flex; flex-direction: column; gap: 16px; font-family: Inter, 'Helvetica Neue', Arial, sans-serif; color: #2B2925">
+  <div style="position: relative" onMouseEnter="{{ enter }}" onMouseLeave="{{ leave }}">
+    <a href="{{ item.href }}" aria-label="{{ item.name }}" style="display: block; text-decoration: none">
+      <dc-import name="ProductArt" kind="{{ item.kind }}" side="{{ side }}" color="{{ item.color }}" stroke="{{ item.stroke }}" print="{{ item.print }}" title="{{ item.title }}" sub="{{ item.sub }}" chest="{{ item.chest }}" hint-size="100%,480px"></dc-import>
+    </a>
+    <sc-if value="{{ badgeSolid }}" hint-placeholder-val="{{ false }}">
+      <span style="position: absolute; top: 16px; left: 16px; padding: 6px 10px; background: #1C1B19; color: #F8F6F1; font-size: 11px; line-height: 1.2; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase">{{ item.badge }}</span>
+    </sc-if>
+    <sc-if value="{{ badgeAccent }}" hint-placeholder-val="{{ false }}">
+      <span style="position: absolute; top: 16px; left: 16px; padding: 6px 10px; background: #7A2A22; color: #F8F6F1; font-size: 11px; line-height: 1.2; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase">{{ item.badge }}</span>
+    </sc-if>
+    <sc-if value="{{ badgeMuted }}" hint-placeholder-val="{{ false }}">
+      <span style="position: absolute; top: 16px; left: 16px; padding: 5px 9px; background: #F8F6F1; border: 1px solid #C9C2B6; color: #2B2925; font-size: 11px; line-height: 1.2; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase">{{ item.badge }}</span>
+    </sc-if>
+    <sc-if value="{{ showSizes }}" hint-placeholder-val="{{ false }}">
+      <div style="position: absolute; left: 12px; right: 12px; bottom: 12px; background: #F8F6F1; padding: 8px 8px 8px 14px; display: flex; align-items: center; justify-content: space-between; gap: 8px">
+        <span style="font-size: 12px; color: #2B2925">{{ sizeLabel }}</span>
+        <div style="display: flex; gap: 2px">
+          <sc-for list="{{ sizes }}" as="s" hint-placeholder-count="5">
+            <sc-if value="{{ s.on }}" hint-placeholder-val="{{ false }}">
+              <button type="button" onClick="{{ s.pick }}" aria-pressed="true" style="min-width: 40px; height: 40px; padding: 0 6px; border: 1px solid #1C1B19; background: #1C1B19; color: #F8F6F1; font-family: Inter, Arial, sans-serif; font-size: 12px; font-weight: 500; cursor: pointer">{{ s.label }}</button>
+            </sc-if>
+            <sc-if value="{{ s.off }}" hint-placeholder-val="{{ true }}">
+              <button type="button" onClick="{{ s.pick }}" aria-pressed="false" style="min-width: 40px; height: 40px; padding: 0 6px; border: 1px solid transparent; background: transparent; color: #1C1B19; font-family: Inter, Arial, sans-serif; font-size: 12px; font-weight: 500; cursor: pointer">{{ s.label }}</button>
+            </sc-if>
+          </sc-for>
+        </div>
+      </div>
+    </sc-if>
+  </div>
+  <div style="display: flex; flex-direction: column; gap: 4px">
+    <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px">
+      <h3 style="margin: 0; font-size: 16px; line-height: 1.35; font-weight: 500"><a href="{{ item.href }}" style="color: #1C1B19; text-decoration: none">{{ item.name }}</a></h3>
+      <span style="font-size: 15px; font-weight: 500; color: #1C1B19; white-space: nowrap; font-variant-numeric: tabular-nums">{{ item.price }}</span>
+    </div>
+    <p style="margin: 0; font-size: 13px; line-height: 1.45; color: #6E685E">{{ item.type }}</p>
+    <sc-if value="{{ available }}" hint-placeholder-val="{{ true }}">
+      <p style="margin: 0; font-size: 13px; line-height: 1.45; color: #6E685E; font-variant-numeric: tabular-nums">{{ item.pix }}</p>
+    </sc-if>
+    <sc-if value="{{ soldOut }}" hint-placeholder-val="{{ false }}">
+      <a href="#" style="font-size: 13px; line-height: 1.45; color: #1C1B19; text-underline-offset: 3px">Avise-me quando voltar</a>
+    </sc-if>
+  </div>
+</article>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"item":{"editor":null},"forceHover":{"editor":"boolean","default":false},"mobile":{"editor":"boolean","default":false},"$preview":{"width":400,"height":640}}'>
+class Component extends DCLogic {
+renderVals() {
+  const item = this.props.item ?? {
+    name: 'Oversized “Veni Sancte”', type: 'Oversized · 180g · Off-white', price: 'R$ 139,90',
+    pix: 'R$ 132,90 no Pix · 3x de R$ 46,63', kind: 'oversized', color: '#F3EFE7', stroke: '#C9C2B6',
+    print: '#7A2A22', title: 'Veni, Sancte', sub: 'VEM, ESPÍRITO SANTO', chest: 'VENI SANCTE',
+    badge: 'Novo', badgeKind: 'solid', href: 'Produto.dc.html'
+  };
+  const st = this.state || {};
+  const hover = !!st.hover || !!this.props.forceHover;
+  const mobile = !!this.props.mobile;
+  const soldOut = !!item.soldOut;
+  const isTee = item.kind !== 'quadro';
+  const labels = isTee ? ['P', 'M', 'G', 'GG', 'XGG'] : ['A4', 'A3'];
+  const sizes = labels.map((l) => ({
+    label: l, on: st.picked === l, off: st.picked !== l,
+    pick: (e) => { if (e && e.preventDefault) e.preventDefault(); this.setState({ picked: l }); }
+  }));
+  return {
+    item: item,
+    side: hover && !mobile ? 'back' : 'front',
+    showSizes: hover && !mobile && !soldOut,
+    sizes: sizes,
+    sizeLabel: st.picked ? 'Adicionado: ' + st.picked : (isTee ? 'Tamanho' : 'Formato'),
+    badgeSolid: !!item.badge && (item.badgeKind ?? 'solid') === 'solid',
+    badgeAccent: !!item.badge && item.badgeKind === 'accent',
+    badgeMuted: !!item.badge && item.badgeKind === 'muted',
+    available: !soldOut,
+    soldOut: soldOut,
+    enter: () => this.setState({ hover: true }),
+    leave: () => this.setState({ hover: false })
+  };
+}
+}
+</script>
+</body>
+</html>

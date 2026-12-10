@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Veni · Coleção</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div style="width: 100%; background: #EEEAE2; color: #2B2925; font-family: Inter, 'Helvetica Neue', Arial, sans-serif">
+
+  <dc-import name="Navbar" mobile="{{ mobile }}" cart="{{ 2 }}" hint-size="100%,113px"></dc-import>
+
+  <main>
+    <header style="max-width: 1280px; margin: 0 auto; padding: clamp(32px, 5vw, 72px) clamp(20px, 3.2vw, 40px) clamp(32px, 3.2vw, 40px); box-sizing: border-box; display: flex; flex-direction: column; gap: 16px">
+      <nav aria-label="Você está em" style="font-size: 13px; color: #6E685E; display: flex; gap: 8px"><a href="Home.dc.html" style="color: #6E685E; text-underline-offset: 3px">Início</a><span aria-hidden="true">/</span><span>Coleções</span></nav>
+      <h1 style="margin: 0; font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: clamp(56px, 6.9vw, 88px); line-height: 0.95; letter-spacing: -0.015em; color: #1C1B19">Advento</h1>
+      <p style="margin: 0; font-size: 17px; line-height: 1.6; max-width: 560px">Camisetas e quadros para as quatro semanas de espera antes do Natal.</p>
+    </header>
+
+    <sc-if value="{{ desktop }}" hint-placeholder-val="{{ true }}">
+      <div style="border-top: 1px solid #D6D0C5; border-bottom: 1px solid #D6D0C5">
+        <div role="toolbar" aria-label="Filtros" style="max-width: 1280px; margin: 0 auto; padding: 14px 40px; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; gap: 16px 40px">
+          <div style="display: flex; align-items: center; gap: 12px">
+            <span style="font-size: 12px; font-weight: 500; letter-spacing: 0.22em; text-transform: uppercase; color: #6E685E">Categoria</span>
+            <div style="display: flex; gap: 4px">
+              <sc-for list="{{ cats }}" as="c" hint-placeholder-count="4">
+                <sc-if value="{{ c.on }}" hint-placeholder-val="{{ false }}"><button type="button" aria-pressed="true" onClick="{{ c.pick }}" style="min-height: 40px; padding: 0 14px; border: 1px solid #1C1B19; background: #1C1B19; color: #F8F6F1; font-family: Inter, Arial, sans-serif; font-size: 13px; cursor: pointer">{{ c.label }}</button></sc-if>
+                <sc-if value="{{ c.off }}" hint-placeholder-val="{{ true }}"><button type="button" aria-pressed="false" onClick="{{ c.pick }}" style="min-height: 40px; padding: 0 14px; border: 1px solid transparent; background: transparent; color: #1C1B19; font-family: Inter, Arial, sans-serif; font-size: 13px; cursor: pointer">{{ c.label }}</button></sc-if>
+              </sc-for>
+            </div>
+          </div>
+          <div style="display: flex; align-items: center; gap: 12px">
+            <span style="font-size: 12px; font-weight: 500; letter-spacing: 0.22em; text-transform: uppercase; color: #6E685E">Cor</span>
+            <div style="display: flex; gap: 6px">
+              <sc-for list="{{ colors }}" as="c" hint-placeholder-count="4">
+                <sc-if value="{{ c.on }}" hint-placeholder-val="{{ false }}"><button type="button" aria-pressed="true" aria-label="{{ c.label }}" title="{{ c.label }}" onClick="{{ c.pick }}" style="width: 32px; height: 32px; padding: 3px; border: 1px solid #1C1B19; background: transparent; cursor: pointer; display: flex"><span style="flex: 1; background: {{ c.hex }}; border: 1px solid #C9C2B6"></span></button></sc-if>
+                <sc-if value="{{ c.off }}" hint-placeholder-val="{{ true }}"><button type="button" aria-pressed="false" aria-label="{{ c.label }}" title="{{ c.label }}" onClick="{{ c.pick }}" style="width: 32px; height: 32px; padding: 3px; border: 1px solid transparent; background: transparent; cursor: pointer; display: flex"><span style="flex: 1; background: {{ c.hex }}; border: 1px solid #C9C2B6"></span></button></sc-if>
+              </sc-for>
+            </div>
+          </div>
+          <div style="display: flex; align-items: center; gap: 12px">
+            <span style="font-size: 12px; font-weight: 500; letter-spacing: 0.22em; text-transform: uppercase; color: #6E685E">Tamanho</span>
+            <div style="display: flex; gap: 2px">
+              <sc-for list="{{ sizes }}" as="s" hint-placeholder-count="5">
+                <sc-if value="{{ s.on }}" hint-placeholder-val="{{ false }}"><button type="button" aria-pressed="true" onClick="{{ s.pick }}" style="min-width: 40px; height: 40px; border: 1px solid #1C1B19; background: #1C1B19; color: #F8F6F1; font-family: Inter, Arial, sans-serif; font-size: 13px; cursor: pointer">{{ s.label }}</button></sc-if>
+                <sc-if value="{{ s.off }}" hint-placeholder-val="{{ true }}"><button type="button" aria-pressed="false" onClick="{{ s.pick }}" style="min-width: 40px; height: 40px; border: 1px solid transparent; background: transparent; color: #1C1B19; font-family: Inter, Arial, sans-serif; font-size: 13px; cursor: pointer">{{ s.label }}</button></sc-if>
+              </sc-for>
+            </div>
+          </div>
+          <label style="margin-left: auto; display: flex; align-items: center; gap: 10px; font-size: 13px; color: #6E685E">Ordenar
+            <select style="min-height: 40px; padding: 0 12px; border: 1px solid #1C1B19; border-radius: 0; background: #F8F6F1; color: #1C1B19; font-family: Inter, Arial, sans-serif; font-size: 13px">
+              <option>Destaques</option>
+              <option>Novidades</option>
+              <option>Menor preço</option>
+              <option>Maior preço</option>
+            </select>
+          </label>
+        </div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ mobile }}" hint-placeholder-val="{{ false }}">
+      <div style="border-top: 1px solid #D6D0C5; border-bottom: 1px solid #D6D0C5; display: flex; flex-direction: column">
+        <div role="toolbar" aria-label="Categoria" style="display: flex; gap: 4px; padding: 10px 20px; overflow-x: auto; border-bottom: 1px solid #D6D0C5">
+          <sc-for list="{{ cats }}" as="c" hint-placeholder-count="4">
+            <sc-if value="{{ c.on }}" hint-placeholder-val="{{ false }}"><button type="button" aria-pressed="true" onClick="{{ c.pick }}" style="flex: none; min-height: 40px; padding: 0 14px; border: 1px solid #1C1B19; background: #1C1B19; color: #F8F6F1; font-family: Inter, Arial, sans-serif; font-size: 13px">{{ c.label }}</button></sc-if>
+            <sc-if value="{{ c.off }}" hint-placeholder-val="{{ true }}"><button type="button" aria-pressed="false" onClick="{{ c.pick }}" style="flex: none; min-height: 40px; padding: 0 14px; border: 1px solid transparent; background: transparent; color: #1C1B19; font-family: Inter, Arial, sans-serif; font-size: 13px">{{ c.label }}</button></sc-if>
+          </sc-for>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr))">
+          <button type="button" style="min-height: 52px; border: 0; border-right: 1px solid #D6D0C5; background: transparent; color: #1C1B19; font-family: Inter, Arial, sans-serif; font-size: 14px; display: flex; align-items: center; justify-content: center; gap: 8px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"></path></svg>Cor e tamanho</button>
+          <label style="position: relative; display: flex; align-items: center; justify-content: center; font-size: 14px; color: #1C1B19">
+            <select aria-label="Ordenar" style="appearance: none; -webkit-appearance: none; width: 100%; min-height: 52px; border: 0; background: transparent; color: #1C1B19; font-family: Inter, Arial, sans-serif; font-size: 14px; text-align: center; text-align-last: center">
+              <option>Ordenar: Destaques</option>
+              <option>Novidades</option>
+              <option>Menor preço</option>
+              <option>Maior preço</option>
+            </select>
+          </label>
+        </div>
+      </div>
+    </sc-if>
+
+    <section aria-label="Produtos" style="max-width: 1280px; margin: 0 auto; padding: 24px clamp(20px, 3.2vw, 40px) clamp(64px, 8.7vw, 112px); box-sizing: border-box; display: flex; flex-direction: column; gap: 24px">
+      <p style="margin: 0; font-size: 13px; color: #6E685E">{{ countLabel }}</p>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 56px 32px">
+        <sc-for list="{{ items }}" as="p" hint-placeholder-count="6">
+          <dc-import name="ProductCard" item="{{ p }}" mobile="{{ mobile }}" hint-size="100%,600px"></dc-import>
+        </sc-for>
+      </div>
+    </section>
+  </main>
+
+  <dc-import name="Footer" mobile="{{ mobile }}" hint-size="100%,420px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"mobile":{"editor":"boolean","default":false},"$preview":{"width":1280,"height":1860}}'>
+class Component extends DCLogic {
+renderVals() {
+  const mobile = !!this.props.mobile;
+  const st = this.state || {};
+  const cat = st.cat ?? 'todos';
+  const all = [
+    { cat: 'oversized', name: 'Oversized “Vem, e vê”', type: 'Oversized · 180g · Preto', price: 'R$ 139,90', pix: 'R$ 132,90 no Pix · 3x de R$ 46,63', kind: 'oversized', color: '#1C1B19', stroke: '#1C1B19', print: '#EEEAE2', title: 'Vinde e vede', sub: 'JO 1, 39', chest: 'VENI', badge: 'Novo', badgeKind: 'solid', href: 'Produto.dc.html' },
+    { cat: 'oversized', name: 'Oversized “Veni Sancte”', type: 'Oversized · 180g · Off-white', price: 'R$ 139,90', pix: 'R$ 132,90 no Pix · 3x de R$ 46,63', kind: 'oversized', color: '#F3EFE7', stroke: '#C9C2B6', print: '#7A2A22', title: 'Veni, Sancte', sub: 'VEM, ESPÍRITO SANTO', chest: 'VENI SANCTE', badge: '', href: 'Produto.dc.html' },
+    { cat: 'quadros', name: 'Quadro “Magnificat”', type: 'Pôster A3 · 29,7 × 42 cm', price: 'R$ 119,90', pix: 'R$ 113,90 no Pix · 3x de R$ 39,97', kind: 'quadro', print: '#7A2A22', title: 'Magnificat', sub: 'LC 1, 46', badge: 'Advento', badgeKind: 'accent', href: 'Produto.dc.html' },
+    { cat: 'regular', name: 'Regular “Pax”', type: 'Regular · 100% algodão · Areia', price: 'R$ 99,90', pix: 'R$ 94,90 no Pix · 3x de R$ 33,30', kind: 'regular', color: '#CFC4B0', stroke: '#B9AE98', print: '#1C1B19', title: 'Pax', sub: 'PAZ', chest: 'pax', badge: '', href: 'Produto.dc.html' },
+    { cat: 'oversized', name: 'Oversized “Fiat”', type: 'Oversized · 180g · Oliva', price: 'R$ 139,90', pix: '', kind: 'oversized', color: '#5A5E4A', stroke: '#5A5E4A', print: '#EEEAE2', title: 'Fiat', sub: 'FAÇA-SE · LC 1, 38', chest: 'FIAT', badge: 'Esgotado', badgeKind: 'muted', soldOut: true, href: 'Produto.dc.html' },
+    { cat: 'quadros', name: 'Quadro “Lumen”', type: 'Pôster A3 · 29,7 × 42 cm', price: 'R$ 119,90', pix: 'R$ 113,90 no Pix · 3x de R$ 39,97', kind: 'quadro', print: '#1C1B19', title: 'Lumen', sub: 'LUZ', badge: '', href: 'Produto.dc.html' }
+  ];
+  const items = cat === 'todos' ? all : all.filter((p) => p.cat === cat);
+  const mk = (list, key, cur) => list.map((x) => ({ ...x, on: cur === x.id, off: cur !== x.id, pick: () => this.setState({ [key]: cur === x.id && key !== 'cat' ? null : x.id }) }));
+  return {
+    mobile: mobile,
+    desktop: !mobile,
+    items: items,
+    countLabel: items.length + (items.length === 1 ? ' item' : ' itens'),
+    cats: mk([{ id: 'todos', label: 'Todos' }, { id: 'oversized', label: 'Oversized' }, { id: 'regular', label: 'Regular' }, { id: 'quadros', label: 'Quadros' }], 'cat', cat),
+    colors: mk([{ id: 'off', label: 'Off-white', hex: '#F3EFE7' }, { id: 'preto', label: 'Preto', hex: '#1C1B19' }, { id: 'areia', label: 'Areia', hex: '#CFC4B0' }, { id: 'oliva', label: 'Oliva', hex: '#5A5E4A' }], 'color', st.color),
+    sizes: mk(['P', 'M', 'G', 'GG', 'XGG'].map((s) => ({ id: s, label: s })), 'size', st.size)
+  };
+}
+}
+</script>
+</body>
+</html>

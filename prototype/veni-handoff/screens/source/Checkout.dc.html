@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Veni · Checkout</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div style="width: 100%; background: #EEEAE2; color: #2B2925; font-family: Inter, 'Helvetica Neue', Arial, sans-serif">
+
+  <header style="border-bottom: 1px solid #D6D0C5">
+    <div style="max-width: 1280px; margin: 0 auto; padding: 0 clamp(20px, 3.2vw, 40px); height: clamp(64px, 6vw, 76px); box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; gap: 16px">
+      <a href="Home.dc.html" aria-label="Veni — início" style="font-family: 'Instrument Serif', Georgia, serif; font-size: 26px; line-height: 1; letter-spacing: 0.34em; color: #1C1B19; text-decoration: none">VENI</a>
+      <div style="display: flex; align-items: center; gap: 20px; font-size: 13px">
+        <span style="display: inline-flex; align-items: center; gap: 6px; color: #6E685E"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="5" y="11" width="14" height="10"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg>Ambiente seguro</span>
+        <a href="Sacola.dc.html" style="color: #1C1B19; text-underline-offset: 3px; min-height: 44px; display: inline-flex; align-items: center">Voltar à sacola</a>
+      </div>
+    </div>
+  </header>
+
+  <sc-if value="{{ mobile }}" hint-placeholder-val="{{ false }}">
+    <div style="background: #F8F6F1; border-bottom: 1px solid #D6D0C5">
+      <button type="button" onClick="{{ toggleSummary }}" aria-expanded="{{ summaryOpen }}" style="width: 100%; min-height: 56px; padding: 0 20px; border: 0; background: transparent; color: #1C1B19; font-family: Inter, Arial, sans-serif; font-size: 14px; display: flex; align-items: center; justify-content: space-between; cursor: pointer"><span style="display: flex; align-items: center; gap: 8px">Resumo do pedido <span aria-hidden="true">{{ summaryIcon }}</span></span><span style="font-size: 16px; font-weight: 500; font-variant-numeric: tabular-nums">{{ t.total }}</span></button>
+      <sc-if value="{{ summaryOpen }}" hint-placeholder-val="{{ false }}">
+        <div style="padding: 0 20px 20px; display: flex; flex-direction: column; gap: 12px">
+          <sc-for list="{{ items }}" as="it" hint-placeholder-count="2">
+            <div style="display: flex; gap: 12px; align-items: center">
+              <div style="flex: none; width: 48px"><dc-import name="ProductArt" kind="{{ it.kind }}" color="{{ it.color }}" stroke="{{ it.stroke }}" print="{{ it.print }}" title="{{ it.title }}" sub="" chest="{{ it.chest }}" hint-size="48px,60px"></dc-import></div>
+              <div style="flex: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 14px; font-weight: 500; color: #1C1B19">{{ it.name }}</span><span style="font-size: 12px; color: #6E685E">{{ it.variant }}</span></div>
+              <span style="font-size: 14px; font-variant-numeric: tabular-nums">{{ it.price }}</span>
+            </div>
+          </sc-for>
+        </div>
+      </sc-if>
+    </div>
+  </sc-if>
+
+  <main style="max-width: 1280px; margin: 0 auto; padding: clamp(28px, 4.4vw, 56px) clamp(20px, 3.2vw, 40px) clamp(56px, 6.9vw, 88px); box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 40px 72px">
+    <form style="flex: 1 1 560px; max-width: 680px; min-width: 0; display: flex; flex-direction: column">
+      <h1 style="margin: 0 0 28px; font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: clamp(36px, 3.4vw, 44px); line-height: 1.05; color: #1C1B19">Finalizar compra</h1>
+
+      <fieldset style="border: 0; border-top: 1px solid #D6D0C5; margin: 0; padding: 28px 0 36px; display: flex; flex-direction: column; gap: 20px">
+        <legend style="float: left; width: 100%; padding: 0; display: flex; align-items: baseline; gap: 12px; font-size: 18px; font-weight: 500; color: #1C1B19"><span style="font-size: 13px; color: #6E685E; font-variant-numeric: tabular-nums">1</span>Seus dados</legend>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 20px 16px">
+          <div style="grid-column: 1 / -1; display: flex; flex-direction: column; gap: 8px"><label for="nome" style="font-size: 13px; font-weight: 500; color: #1C1B19">Nome completo</label><input id="nome" autocomplete="name" style="height: 48px; padding: 0 14px; border: 1px solid #1C1B19; border-radius: 0; background: #F8F6F1; color: #1C1B19; font-family: Inter, Arial, sans-serif; font-size: 16px; box-sizing: border-box; width: 100%"></div>
+          <div style="display: flex; flex-direction: column; gap: 8px"><label for="email" style="font-size: 13px; font-weight: 500; color: #1C1B19">E-mail</label><input id="email" type="email" autocomplete="email" aria-describedby="email-h" style="height: 48px; padding: 0 14px; border: 1px solid #1C1B19; border-radius: 0; background: #F8F6F1; color: #1C1B19; font-family: Inter, Arial, sans-serif; font-size: 16px; box-sizing: border-box; width: 100%"><span id="email-h" style="font-size: 12px; line-height: 1.4; color: #6E685E">O rastreio chega por aqui.</span></div>
+          <div style="display: flex; flex-direction: column; gap: 8px"><label for="cpf" style="font-size: 13px; font-weight: 500; color: #1C1B19">CPF</label><input id="cpf" inputmode="numeric" placeholder="000.000.000-00" aria-describedby="cpf-h" style="height: 48px; padding: 0 14px; border: 1px solid #1C1B19; border-radius: 0; background: #F8F6F1; color: #1C1B19; font-family: Inter, Arial, sans-serif; font-size: 16px; box-sizing: border-box; width: 100%"><span id="cpf-h" style="font-size: 12px; line-height: 1.4; color: #6E685E">Para a nota fiscal e o envio.</span></div>
+          <div style="display: flex; flex-direction: column; gap: 8px"><label for="whats" style="font-size: 13px; font-weight: 500; color: #1C1B19">WhatsApp</label><input id="whats" type="tel" autocomplete="tel" placeholder="(00) 00000-0000" aria-describedby="whats-h" style="height: 48px; padding: 0 14px; border: 1px solid #1C1B19; border-radius: 0; background: #F8F6F1; color: #1C1B19; font-family: Inter, Arial, sans-serif; font-size: 16px; box-sizing: border-box; width: 100%"><span id="whats-h" style="font-size: 12px; line-height: 1.4; color: #6E685E">Só para avisos do pedido.</span></div>
+        </div>
+      </fieldset>
+
+      <fieldset style="border: 0; border-top: 1px solid #D6D0C5; margin: 0; padding: 28px 0 36px; display: flex; flex-direction: column; gap: 20px">
+        <legend style="float: left; width: 100%; padding: 0; display: flex; align-items: baseline; gap: 12px; font-size: 18px; font-weight: 500; color: #1C1B19"><span style="font-size: 13px; color: #6E685E">2</span>Entrega</legend>
+        <div style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 20px 16px">
+          <div style="grid-column: span {{ g.cep }}; display: flex; flex-direction: column; gap: 8px"><label for="cep" style="font-size: 13px; font-weight: 500; color: #1C1B19">CEP</label><input id="cep" inputmode="numeric" autocomplete="postal-code" value="01310-100" aria-describedby="cep-h" style="height: 48px; padding: 0 14px; border: 1px solid #1C1B19; border-radius: 0; background: #F8F6F1; color: #1C1B19; font-family: Inter, Arial, sans-serif; font-size: 16px; box-sizing: border-box; width: 100%"><span id="cep-h" style="font-size: 12px; line-height: 1.4; color: #6E685E">Preenche o endereço sozinho.</span></div>
+          <div style="grid-column: span {{ g.rua }}; display: flex; flex-direction: column; gap: 8px"><label for="rua" style="font-size: 13px; font-weight: 500; color: #1C1B19">Rua</label><input id="rua" autocomplete="address-line1" value="[Rua preenchida pelo CEP]" style="height: 48px; padding: 0 14px; border: 1px solid #1C1B19; border-radius: 0; background: #F8F6F1; color: #1C1B19; font-family: Inter, Arial, sans-serif; font-size: 16px; box-sizing: border-box; width: 100%"></div>
+          <div style="grid-column: span {{ g.num }}; display: flex; flex-direction: column; gap: 8px"><label for="num" style="font-size: 13px; font-weight: 500; color: #1C1B19">Número</label><input id="num" inputmode="numeric" style="height: 48px; padding: 0 14px; border: 1px solid #1C1B19; border-radius: 0; background: #F8F6F1; color: #1C1B19; font-family: Inter, Arial, sans-serif; font-size: 16px; box-sizing: border-box; width: 100%"></div>
+          <div style="grid-column: span {{ g.comp }}; display: flex; flex-direction: column; gap: 8px"><label for="comp" style="font-size: 13px; font-weight: 500; color: #1C1B19">Complemento <span style="font-weight: 400; color: #6E685E">(opcional)</span></label><input id="comp" autocomplete="address-line2" style="height: 48px; padding: 0 14px; border: 1px solid #1C1B19; border-radius: 0; background: #F8F6F1; color: #1C1B19; font-family: Inter, Arial, sans-serif; font-size: 16px; box-sizing: border-box; width: 100%"></div>
+          <div style="grid-column: span {{ g.bairro }}; display: flex; flex-direction: column; gap: 8px"><label for="bairro" style="font-size: 13px; font-weight: 500; color: #1C1B19">Bairro</label><input id="bairro" value="[Bairro]" style="height: 48px; padding: 0 14px; border: 1px solid #1C1B19; border-radius: 0; background: #F8F6F1; color: #1C1B19; font-family: Inter, Arial, sans-serif; font-size: 16px; box-sizing: border-box; width: 100%"></div>
+          <div style="grid-column: span {{ g.cidade }}; display: flex; flex-direction: column; gap: 8px"><label for="cidade" style="font-size: 13px; font-weight: 500; color: #1C1B19">Cidade/UF</label><input id="cidade" value="[Cidade/UF]" style="height: 48px; padding: 0 14px; border: 1px solid #1C1B19; border-radius: 0; background: #F8F6F1; color: #1C1B19; font-family: Inter, Arial, sans-serif; font-size: 16px; box-sizing: border-box; width: 100%"></div>
+        </div>
+        <div role="radiogroup" aria-label="Frete" style="display: flex; flex-direction: column; gap: 8px">
+          <p style="margin: 0 0 4px; font-size: 13px; font-weight: 500; color: #1C1B19">Frete</p>
+          <sc-for list="{{ ships }}" as="s" hint-placeholder-count="2">
+            <sc-if value="{{ s.on }}" hint-placeholder-val="{{ true }}">
+              <button type="button" role="radio" aria-checked="true" onClick="{{ s.pick }}" style="min-height: 60px; padding: 12px 16px; border: 1px solid #1C1B19; background: #F8F6F1; color: #1C1B19; font-family: Inter, Arial, sans-serif; display: flex; align-items: center; gap: 14px; text-align: left; cursor: pointer"><span aria-hidden="true" style="flex: none; width: 16px; height: 16px; border-radius: 9999px; border: 1px solid #1C1B19; display: flex; align-items: center; justify-content: center"><span style="width: 8px; height: 8px; border-radius: 9999px; background: #1C1B19"></span></span><span style="flex: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 14px; font-weight: 500">{{ s.label }}</span><span style="font-size: 13px; color: #6E685E">{{ s.eta }}</span></span><span style="font-size: 14px; font-weight: 500; font-variant-numeric: tabular-nums">{{ s.price }}</span></button>
+            </sc-if>
+            <sc-if value="{{ s.off }}" hint-placeholder-val="{{ false }}">
+              <button type="button" role="radio" aria-checked="false" onClick="{{ s.pick }}" style="min-height: 60px; padding: 12px 16px; border: 1px solid #C9C2B6; background: transparent; color: #1C1B19; font-family: Inter, Arial, sans-serif; display: flex; align-items: center; gap: 14px; text-align: left; cursor: pointer"><span aria-hidden="true" style="flex: none; width: 16px; height: 16px; border-radius: 9999px; border: 1px solid #6E685E"></span><span style="flex: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 14px; font-weight: 500">{{ s.label }}</span><span style="font-size: 13px; color: #6E685E">{{ s.eta }}</span></span><span style="font-size: 14px; font-weight: 500; font-variant-numeric: tabular-nums">{{ s.price }}</span></button>
+            </sc-if>
+          </sc-for>
+          <p style="margin: 4px 0 0; font-size: 12px; line-height: 1.4; color: #6E685E">Os prazos já somam produção (3 a 5 dias úteis) e transporte.</p>
+        </div>
+      </fieldset>
+
+      <fieldset style="border: 0; border-top: 1px solid #D6D0C5; margin: 0; padding: 28px 0 32px; display: flex; flex-direction: column; gap: 20px">
+        <legend style="float: left; width: 100%; padding: 0; display: flex; align-items: baseline; gap: 12px; font-size: 18px; font-weight: 500; color: #1C1B19"><span style="font-size: 13px; color: #6E685E">3</span>Pagamento</legend>
+        <div role="tablist" aria-label="Forma de pagamento" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border: 1px solid #1C1B19">
+          <sc-for list="{{ pays }}" as="p" hint-placeholder-count="2">
+            <sc-if value="{{ p.on }}" hint-placeholder-val="{{ true }}"><button type="button" role="tab" aria-selected="true" onClick="{{ p.pick }}" style="min-height: 64px; padding: 10px 14px; border: 0; background: #1C1B19; color: #F8F6F1; font-family: Inter, Arial, sans-serif; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 2px; text-align: left; cursor: pointer"><span style="font-size: 14px; font-weight: 500">{{ p.label }}</span><span style="font-size: 12px; opacity: 0.85">{{ p.note }}</span></button></sc-if>
+            <sc-if value="{{ p.off }}" hint-placeholder-val="{{ false }}"><button type="button" role="tab" aria-selected="false" onClick="{{ p.pick }}" style="min-height: 64px; padding: 10px 14px; border: 0; background: transparent; color: #1C1B19; font-family: Inter, Arial, sans-serif; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 2px; text-align: left; cursor: pointer"><span style="font-size: 14px; font-weight: 500">{{ p.label }}</span><span style="font-size: 12px; color: #6E685E">{{ p.note }}</span></button></sc-if>
+          </sc-for>
+        </div>
+        <sc-if value="{{ isPix }}" hint-placeholder-val="{{ true }}">
+          <p style="margin: 0; font-size: 14px; line-height: 1.6">O QR Code e o código copia e cola aparecem logo depois que você finalizar. A aprovação é na hora e o pedido entra em produção.</p>
+          <div id="paymentBrick_container" style="min-height: 96px; border: 1px dashed #6E685E; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 16px; text-align: center"><span style="font-size: 13px; font-weight: 500; color: #1C1B19">Mercado Pago Bricks · Pix</span><span style="font-size: 12px; color: #6E685E">Espaço reservado para o Payment Brick</span></div>
+        </sc-if>
+        <sc-if value="{{ isCard }}" hint-placeholder-val="{{ false }}">
+          <div id="cardPaymentBrick_container" style="min-height: 280px; border: 1px dashed #6E685E; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 16px; text-align: center"><span style="font-size: 13px; font-weight: 500; color: #1C1B19">Mercado Pago Bricks · Cartão</span><span style="font-size: 12px; color: #6E685E">Número, validade, CVV, nome e parcelas (até 3x sem juros)</span></div>
+        </sc-if>
+      </fieldset>
+
+      <div style="display: flex; flex-direction: column; gap: 12px">
+        <a href="Pedido.dc.html" style="height: 56px; display: flex; align-items: center; justify-content: center; background: #1C1B19; color: #F8F6F1; text-decoration: none; font-size: 15px; font-weight: 500; letter-spacing: 0.08em">Finalizar pedido · {{ t.total }}</a>
+        <p style="margin: 0; font-size: 12px; line-height: 1.5; color: #6E685E">Ao finalizar, você concorda com os <a href="#" style="color: #1C1B19">Termos de uso</a> e a <a href="Privacidade.dc.html" style="color: #1C1B19">Política de privacidade</a>.</p>
+      </div>
+    </form>
+
+    <sc-if value="{{ desktop }}" hint-placeholder-val="{{ true }}">
+      <aside aria-labelledby="resumo" style="flex: 0 1 420px; min-width: 0; position: sticky; top: 24px; background: #F8F6F1; padding: 32px; box-sizing: border-box; display: flex; flex-direction: column; gap: 20px">
+        <h2 id="resumo" style="margin: 0; font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: 28px; line-height: 1.15; color: #1C1B19">Resumo do pedido</h2>
+        <div style="display: flex; flex-direction: column; gap: 16px">
+          <sc-for list="{{ items }}" as="it" hint-placeholder-count="2">
+            <div style="display: flex; gap: 14px; align-items: center">
+              <div style="flex: none; width: 64px"><dc-import name="ProductArt" kind="{{ it.kind }}" color="{{ it.color }}" stroke="{{ it.stroke }}" print="{{ it.print }}" title="{{ it.title }}" sub="" chest="{{ it.chest }}" hint-size="64px,80px"></dc-import></div>
+              <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 14px; font-weight: 500; color: #1C1B19">{{ it.name }}</span><span style="font-size: 13px; color: #6E685E">{{ it.variant }} · 1 un.</span></div>
+              <span style="font-size: 14px; color: #1C1B19; font-variant-numeric: tabular-nums">{{ it.price }}</span>
+            </div>
+          </sc-for>
+        </div>
+        <dl style="margin: 0; padding-top: 16px; border-top: 1px solid #D6D0C5; display: grid; grid-template-columns: 1fr auto; gap: 10px 16px; font-size: 14px; font-variant-numeric: tabular-nums">
+          <dt>Subtotal</dt><dd style="margin: 0; text-align: right">{{ t.sub }}</dd>
+          <dt>Frete · {{ t.shipName }}</dt><dd style="margin: 0; text-align: right">{{ t.ship }}</dd>
+          <sc-if value="{{ isPix }}" hint-placeholder-val="{{ true }}"><dt style="color: #3F5B3A">Desconto Pix (5%)</dt><dd style="margin: 0; text-align: right; color: #3F5B3A">{{ t.disc }}</dd></sc-if>
+        </dl>
+        <div style="padding-top: 16px; border-top: 1px solid #1C1B19; display: flex; justify-content: space-between; align-items: baseline">
+          <span style="font-size: 15px; font-weight: 500; color: #1C1B19">Total</span>
+          <span style="font-size: 24px; font-weight: 500; color: #1C1B19; font-variant-numeric: tabular-nums">{{ t.total }}</span>
+        </div>
+        <p style="margin: -8px 0 0; font-size: 13px; line-height: 1.45; color: #6E685E; text-align: right">{{ t.alt }}</p>
+        <p style="margin: 0; padding-top: 16px; border-top: 1px solid #D6D0C5; font-size: 13px; line-height: 1.5; color: #2B2925">Primeira troca simples em até 7 dias depois de receber.</p>
+      </aside>
+    </sc-if>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"mobile":{"editor":"boolean","default":false},"$preview":{"width":1280,"height":1760}}'>
+class Component extends DCLogic {
+renderVals() {
+  const mobile = !!this.props.mobile;
+  const st = this.state || {};
+  const pay = st.pay ?? 'pix';
+  const ship = st.ship ?? 'padrao';
+  const brl = (v) => { const [i, d] = v.toFixed(2).split('.'); return 'R$ ' + i.replace(/\B(?=(\d{3})+$)/g, '.') + ',' + d; };
+  const items = [
+    { name: 'Oversized “Veni Sancte”', variant: 'Off-white · G', price: 'R$ 139,90', kind: 'oversized', color: '#F3EFE7', stroke: '#C9C2B6', print: '#7A2A22', title: 'Veni, Sancte', chest: 'VENI SANCTE' },
+    { name: 'Regular “Pax”', variant: 'Areia · M', price: 'R$ 99,90', kind: 'regular', color: '#CFC4B0', stroke: '#B9AE98', print: '#1C1B19', title: 'Pax', chest: 'pax' }
+  ];
+  const sub = 239.8;
+  const known = ship === 'padrao';
+  const shipV = 18.9;
+  const disc = Math.round(sub * 0.05 * 100) / 100;
+  const total = known ? (pay === 'pix' ? sub - disc + shipV : sub + shipV) : null;
+  const cardTotal = sub + shipV;
+  const t = {
+    sub: brl(sub),
+    ship: known ? brl(shipV) : 'R$ [valor]',
+    shipName: known ? 'Padrão' : 'Expresso',
+    disc: '− ' + brl(disc),
+    total: total === null ? 'R$ [total]' : brl(total),
+    alt: pay === 'pix' ? (known ? 'ou ' + brl(cardTotal) + ' em até 3x de ' + brl(cardTotal / 3) + ' no cartão' : '') : (known ? 'até 3x de ' + brl(cardTotal / 3) + ' sem juros' : 'até 3x sem juros')
+  };
+  const g = mobile ? { cep: 6, rua: 6, num: 2, comp: 4, bairro: 6, cidade: 6 } : { cep: 2, rua: 4, num: 2, comp: 4, bairro: 3, cidade: 3 };
+  const so = !!st.summary;
+  return {
+    mobile: mobile,
+    desktop: !mobile,
+    items: items,
+    t: t,
+    g: g,
+    summaryOpen: so,
+    summaryIcon: so ? '−' : '+',
+    toggleSummary: () => this.setState({ summary: !so }),
+    ships: [
+      { id: 'padrao', label: 'Padrão', eta: 'Chega entre 7 e 10 dias úteis', price: brl(shipV) },
+      { id: 'expresso', label: 'Expresso', eta: 'Chega entre [x] e [y] dias úteis', price: 'R$ [valor]' }
+    ].map((s) => ({ ...s, on: s.id === ship, off: s.id !== ship, pick: () => this.setState({ ship: s.id }) })),
+    pays: [
+      { id: 'pix', label: 'Pix', note: '5% OFF · aprovação na hora' },
+      { id: 'card', label: 'Cartão de crédito', note: 'Até 3x sem juros' }
+    ].map((p) => ({ ...p, on: p.id === pay, off: p.id !== pay, pick: () => this.setState({ pay: p.id }) })),
+    isPix: pay === 'pix',
+    isCard: pay === 'card'
+  };
+}
+}
+</script>
+</body>
+</html>

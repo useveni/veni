@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Veni · Navbar</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<header style="width: 100%; font-family: Inter, 'Helvetica Neue', Arial, sans-serif; color: #1C1B19">
+  <sc-if value="{{ announce }}" hint-placeholder-val="{{ true }}">
+    <div style="background: #161513; color: #F8F6F1; text-align: center; padding: 10px 20px; font-size: 11px; line-height: 16px; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase">Frete grátis acima de R$ 249,00 · 5% no Pix</div>
+  </sc-if>
+  <sc-if value="{{ desktop }}" hint-placeholder-val="{{ true }}">
+    <div style="background: #EEEAE2; border-bottom: 1px solid #D6D0C5">
+      <nav aria-label="Principal" style="max-width: 1280px; margin: 0 auto; padding: 0 40px; height: 76px; box-sizing: border-box; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 24px">
+        <a href="Home.dc.html" aria-label="Veni — início" style="justify-self: start; font-family: 'Instrument Serif', Georgia, serif; font-size: 28px; line-height: 1; letter-spacing: 0.34em; color: #1C1B19; text-decoration: none">VENI</a>
+        <div style="display: flex; gap: 36px; font-size: 14px">
+          <a href="Colecao.dc.html" style="color: #1C1B19; text-decoration: none; min-height: 44px; display: flex; align-items: center">Oversized</a>
+          <a href="Colecao.dc.html" style="color: #1C1B19; text-decoration: none; min-height: 44px; display: flex; align-items: center">Camisetas</a>
+          <a href="Colecao.dc.html" style="color: #1C1B19; text-decoration: none; min-height: 44px; display: flex; align-items: center">Quadros</a>
+          <a href="Sobre.dc.html" style="color: #1C1B19; text-decoration: none; min-height: 44px; display: flex; align-items: center">Sobre</a>
+        </div>
+        <div style="justify-self: end; display: flex; align-items: center; gap: 12px; font-size: 14px">
+          <button type="button" aria-label="Buscar" style="width: 44px; height: 44px; border: 0; background: transparent; color: #1C1B19; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg></button>
+          <a href="Rastrear.dc.html" style="color: #1C1B19; text-decoration: none; min-height: 44px; display: flex; align-items: center">Rastrear</a>
+          <a href="Sacola.dc.html" style="color: #1C1B19; text-decoration: none; min-height: 44px; display: flex; align-items: center; gap: 8px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8z"></path><path d="M9 8V6a3 3 0 0 1 6 0v2"></path></svg>Sacola ({{ cart }})</a>
+        </div>
+      </nav>
+    </div>
+  </sc-if>
+  <sc-if value="{{ mobile }}" hint-placeholder-val="{{ false }}">
+    <div style="background: #EEEAE2; border-bottom: 1px solid #D6D0C5">
+      <nav aria-label="Principal" style="padding: 0 8px; height: 64px; box-sizing: border-box; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center">
+        <button type="button" aria-label="Abrir menu" style="justify-self: start; width: 44px; height: 44px; border: 0; background: transparent; color: #1C1B19; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18"></path></svg></button>
+        <a href="Home.dc.html" aria-label="Veni — início" style="font-family: 'Instrument Serif', Georgia, serif; font-size: 24px; line-height: 1; letter-spacing: 0.34em; padding-left: 0.34em; color: #1C1B19; text-decoration: none">VENI</a>
+        <div style="justify-self: end; display: flex; align-items: center">
+          <button type="button" aria-label="Buscar" style="width: 44px; height: 44px; border: 0; background: transparent; color: #1C1B19; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg></button>
+          <a href="Sacola.dc.html" aria-label="Sacola, {{ cart }} itens" style="position: relative; width: 44px; height: 44px; color: #1C1B19; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8z"></path><path d="M9 8V6a3 3 0 0 1 6 0v2"></path></svg><span style="position: absolute; top: 6px; right: 4px; min-width: 16px; height: 16px; padding: 0 4px; box-sizing: border-box; border-radius: 9999px; background: #1C1B19; color: #F8F6F1; font-size: 10px; font-weight: 600; display: flex; align-items: center; justify-content: center">{{ cart }}</span></a>
+        </div>
+      </nav>
+    </div>
+  </sc-if>
+</header>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"mobile":{"editor":"boolean","default":false},"cart":{"editor":"int","default":2},"announce":{"editor":"boolean","default":true},"$preview":{"width":1280,"height":113}}'>
+class Component extends DCLogic {
+renderVals() {
+  const mobile = !!this.props.mobile;
+  return {
+    mobile: mobile,
+    desktop: !mobile,
+    cart: this.props.cart ?? 2,
+    announce: this.props.announce ?? true
+  };
+}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Veni · Pedido confirmado</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div style="width: 100%; background: #EEEAE2; color: #2B2925; font-family: Inter, 'Helvetica Neue', Arial, sans-serif">
+
+  <dc-import name="Navbar" mobile="{{ mobile }}" cart="{{ 0 }}" announce="{{ false }}" hint-size="100%,77px"></dc-import>
+
+  <main style="max-width: 1040px; margin: 0 auto; padding: clamp(40px, 6.2vw, 80px) clamp(20px, 3.2vw, 40px) clamp(64px, 8.7vw, 112px); box-sizing: border-box; display: flex; flex-direction: column; gap: 40px">
+    <header style="display: flex; flex-direction: column; gap: 16px">
+      <p style="margin: 0; font-size: 12px; font-weight: 500; letter-spacing: 0.22em; text-transform: uppercase; color: #6E685E">Pedido #VN-1042</p>
+      <h1 style="margin: 0; font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: clamp(44px, 5vw, 64px); line-height: 1; letter-spacing: -0.01em; color: #1C1B19">Pedido recebido.</h1>
+      <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px">
+        <span style="display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border: 1px solid #7A2A22; color: #7A2A22; font-size: 13px; font-weight: 500"><span aria-hidden="true" style="width: 6px; height: 6px; border-radius: 9999px; background: #7A2A22"></span>Aguardando pagamento via Pix</span>
+        <span style="font-size: 14px; color: #6E685E">Enviamos um resumo para o seu e-mail.</span>
+      </div>
+    </header>
+
+    <section aria-labelledby="pix-title" style="background: #F8F6F1; padding: clamp(24px, 3.2vw, 40px); display: flex; flex-wrap: wrap; gap: 32px 40px; align-items: center">
+      <div role="img" aria-label="QR Code do Pix" style="flex: none; width: 200px; height: 200px; background: #FFFFFF; border: 1px solid #D6D0C5; position: relative; box-sizing: border-box; margin: 0 auto">
+        <span style="position: absolute; top: 14px; left: 14px; width: 44px; height: 44px; border: 7px solid #1C1B19; box-sizing: border-box"></span>
+        <span style="position: absolute; top: 14px; right: 14px; width: 44px; height: 44px; border: 7px solid #1C1B19; box-sizing: border-box"></span>
+        <span style="position: absolute; bottom: 14px; left: 14px; width: 44px; height: 44px; border: 7px solid #1C1B19; box-sizing: border-box"></span>
+        <span style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 12px; color: #6E685E">QR Code</span>
+      </div>
+      <div style="flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+        <h2 id="pix-title" style="margin: 0; font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: 32px; line-height: 1.1; color: #1C1B19">Pague R$ 246,71 com Pix</h2>
+        <p style="margin: 0; font-size: 15px; line-height: 1.6">Abra o app do seu banco, escolha Pix e leia o QR Code, ou copie o código abaixo. O desconto de 5% já está aplicado.</p>
+        <div style="display: flex; flex-direction: column; gap: 8px">
+          <label for="pix-code" style="font-size: 13px; font-weight: 500; color: #1C1B19">Pix copia e cola</label>
+          <div style="display: flex; gap: 8px">
+            <input id="pix-code" readonly value="00020126580014br.gov.bcb.pix0136[código gerado pelo Mercado Pago]" style="flex: 1; min-width: 0; height: 48px; padding: 0 14px; border: 1px solid #1C1B19; border-radius: 0; background: #EEEAE2; color: #2B2925; font-family: Inter, Arial, sans-serif; font-size: 14px; box-sizing: border-box; text-overflow: ellipsis">
+            <button type="button" onClick="{{ copyPix }}" style="flex: none; height: 48px; padding: 0 20px; border: 1px solid #1C1B19; background: #1C1B19; color: #F8F6F1; font-family: Inter, Arial, sans-serif; font-size: 14px; font-weight: 500; cursor: pointer">{{ pixLabel }}</button>
+          </div>
+          <span style="font-size: 12px; line-height: 1.4; color: #6E685E">O código expira em [prazo]. Depois disso, é só gerar outro pelo link no seu e-mail.</span>
+        </div>
+      </div>
+    </section>
+
+    <p style="margin: 0; padding: 20px 0; border-top: 1px solid #D6D0C5; border-bottom: 1px solid #D6D0C5; font-size: 15px; line-height: 1.6; color: #1C1B19">Assim que o Pix for aprovado, sua peça entra em produção (3 a 5 dias úteis). O código de rastreio chega por e-mail quando o pedido for postado.</p>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr)); gap: 40px 56px">
+      <section aria-labelledby="itens" style="display: flex; flex-direction: column; gap: 16px">
+        <h2 id="itens" style="margin: 0; font-size: 12px; font-weight: 500; letter-spacing: 0.22em; text-transform: uppercase; color: #6E685E">Itens</h2>
+        <div style="display: flex; gap: 14px; align-items: center">
+          <div style="flex: none; width: 64px"><dc-import name="ProductArt" kind="oversized" color="#F3EFE7" stroke="#C9C2B6" print="#7A2A22" title="Veni, Sancte" sub="" chest="VENI SANCTE" hint-size="64px,80px"></dc-import></div>
+          <div style="flex: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px; font-weight: 500; color: #1C1B19">Oversized “Veni Sancte”</span><span style="font-size: 13px; color: #6E685E">Off-white · G · 1 un.</span></div>
+          <span style="font-size: 14px; font-variant-numeric: tabular-nums">R$ 139,90</span>
+        </div>
+        <div style="display: flex; gap: 14px; align-items: center">
+          <div style="flex: none; width: 64px"><dc-import name="ProductArt" kind="regular" color="#CFC4B0" stroke="#B9AE98" print="#1C1B19" title="Pax" sub="" chest="pax" hint-size="64px,80px"></dc-import></div>
+          <div style="flex: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px; font-weight: 500; color: #1C1B19">Regular “Pax”</span><span style="font-size: 13px; color: #6E685E">Areia · M · 1 un.</span></div>
+          <span style="font-size: 14px; font-variant-numeric: tabular-nums">R$ 99,90</span>
+        </div>
+        <dl style="margin: 0; padding-top: 16px; border-top: 1px solid #D6D0C5; display: grid; grid-template-columns: 1fr auto; gap: 8px 16px; font-size: 14px; font-variant-numeric: tabular-nums">
+          <dt>Subtotal</dt><dd style="margin: 0; text-align: right">R$ 239,80</dd>
+          <dt>Frete padrão</dt><dd style="margin: 0; text-align: right">R$ 18,90</dd>
+          <dt style="color: #3F5B3A">Desconto Pix (5%)</dt><dd style="margin: 0; text-align: right; color: #3F5B3A">− R$ 11,99</dd>
+          <dt style="font-weight: 500; color: #1C1B19; padding-top: 8px; border-top: 1px solid #1C1B19">Total</dt><dd style="margin: 0; text-align: right; font-weight: 500; color: #1C1B19; padding-top: 8px; border-top: 1px solid #1C1B19">R$ 246,71</dd>
+        </dl>
+      </section>
+      <section aria-labelledby="entrega" style="display: flex; flex-direction: column; gap: 24px">
+        <div style="display: flex; flex-direction: column; gap: 10px">
+          <h2 id="entrega" style="margin: 0; font-size: 12px; font-weight: 500; letter-spacing: 0.22em; text-transform: uppercase; color: #6E685E">Entrega</h2>
+          <p style="margin: 0; font-size: 15px; line-height: 1.6; color: #1C1B19">[Nome completo]<br>[Rua], [número] — [complemento]<br>[Bairro] · [Cidade/UF] · CEP 01310-100</p>
+          <p style="margin: 0; font-size: 14px; color: #6E685E">Frete padrão · chega entre 7 e 10 dias úteis depois do pagamento</p>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 10px">
+          <h2 style="margin: 0; font-size: 12px; font-weight: 500; letter-spacing: 0.22em; text-transform: uppercase; color: #6E685E">Pagamento</h2>
+          <p style="margin: 0; font-size: 15px; color: #1C1B19">Pix · aguardando confirmação</p>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; margin-top: 8px">
+          <a href="Rastrear.dc.html" style="min-height: 52px; padding: 0 28px; display: inline-flex; align-items: center; border: 1px solid #1C1B19; color: #1C1B19; text-decoration: none; font-size: 14px; font-weight: 500; letter-spacing: 0.08em">Acompanhar pedido</a>
+          <a href="Home.dc.html" style="min-height: 44px; display: inline-flex; align-items: center; color: #1C1B19; font-size: 14px; text-underline-offset: 4px">Continuar comprando</a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <dc-import name="Footer" mobile="{{ mobile }}" hint-size="100%,420px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"mobile":{"editor":"boolean","default":false},"$preview":{"width":1280,"height":1760}}'>
+class Component extends DCLogic {
+renderVals() {
+  const copied = !!(this.state && this.state.copied);
+  return {
+    mobile: !!this.props.mobile,
+    pixLabel: copied ? 'Copiado' : 'Copiar código',
+    copyPix: () => this.setState({ copied: true })
+  };
+}
+}
+</script>
+</body>
+</html>

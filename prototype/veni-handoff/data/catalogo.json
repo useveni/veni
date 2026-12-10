@@ -1,0 +1,128 @@
+{
+  "_nota": "Dados de exemplo usados nas telas. Preços e regras vêm do briefing; nomes de peças são provisórios. Campos entre colchetes são pendências.",
+  "regras": {
+    "moeda": "BRL",
+    "freteGratisAPartirDe": 249.0,
+    "descontoPix": 0.05,
+    "descontoPixAplicaSobre": "subtotal de produtos (não inclui frete)",
+    "arredondamentoPix": "para baixo, ao centavo (139,90 → 132,90)",
+    "parcelasMaxSemJuros": 3,
+    "arredondamentoParcela": "ao centavo mais próximo (139,90 → 3x de 46,63); o valor oficial vem do Mercado Pago",
+    "producaoDiasUteis": [3, 5],
+    "prazoTrocaDias": 7,
+    "freteExemplo": { "nome": "Padrão", "valor": 18.9, "prazoTotalDiasUteis": [7, 10] },
+    "freteExpresso": { "nome": "Expresso", "valor": "[valor]", "prazoTotalDiasUteis": "[x a y]" }
+  },
+  "precosBase": {
+    "oversized": 139.9,
+    "regular": 99.9,
+    "quadroA3": 119.9,
+    "quadroA4": "[preço]"
+  },
+  "tamanhos": {
+    "camiseta": ["P", "M", "G", "GG", "XGG"],
+    "quadro": ["A4", "A3"]
+  },
+  "cores": [
+    { "id": "off-white", "label": "Off-white", "hex": "#F3EFE7" },
+    { "id": "preto", "label": "Preto", "hex": "#1C1B19" },
+    { "id": "areia", "label": "Areia", "hex": "#CFC4B0" },
+    { "id": "oliva", "label": "Oliva", "hex": "#5A5E4A" }
+  ],
+  "tabelaMedidas": {
+    "_nota": "Medidas da peça em cm, esticada sobre superfície plana. Preencher com as medidas reais.",
+    "colunas": ["largura", "comprimento", "manga"],
+    "oversized": { "P": "[00]", "M": "[00]", "G": "[00]", "GG": "[00]", "XGG": "[00]" },
+    "regular": { "P": "[00]", "M": "[00]", "G": "[00]", "GG": "[00]", "XGG": "[00]" },
+    "referenciaModelo": "Modelo tem 1,78 m e veste G."
+  },
+  "produtos": [
+    {
+      "slug": "oversized-vem-e-ve",
+      "nome": "Oversized “Vem, e vê”",
+      "categoria": "oversized",
+      "gramatura": "180g",
+      "preco": 139.9,
+      "cores": ["preto"],
+      "arteCostas": { "titulo": "Vinde e vede", "referencia": "Jo 1, 39" },
+      "estampaFrente": "VENI",
+      "badge": { "texto": "Novo", "tipo": "solid" },
+      "esgotado": false
+    },
+    {
+      "slug": "oversized-veni-sancte",
+      "nome": "Oversized “Veni Sancte”",
+      "categoria": "oversized",
+      "gramatura": "180g",
+      "preco": 139.9,
+      "cores": ["off-white", "preto", "areia"],
+      "arteCostas": { "titulo": "Veni, Sancte", "traducao": "Vem, Espírito Santo" },
+      "estampaFrente": "VENI SANCTE",
+      "sobreArte": "Veni, Sancte Spiritus quer dizer “Vem, Espírito Santo”. É o começo da sequência de Pentecostes, cantada desde o século XIII. Nas costas, a frase em serifa; na frente, só o nome, pequeno, no peito.",
+      "badge": null,
+      "esgotado": false
+    },
+    {
+      "slug": "regular-pax",
+      "nome": "Regular “Pax”",
+      "categoria": "regular",
+      "gramatura": "[gramatura]",
+      "preco": 99.9,
+      "cores": ["areia"],
+      "arteCostas": { "titulo": "Pax", "traducao": "Paz" },
+      "estampaFrente": "pax",
+      "badge": null,
+      "esgotado": false
+    },
+    {
+      "slug": "oversized-fiat",
+      "nome": "Oversized “Fiat”",
+      "categoria": "oversized",
+      "gramatura": "180g",
+      "preco": 139.9,
+      "cores": ["oliva"],
+      "arteCostas": { "titulo": "Fiat", "traducao": "Faça-se", "referencia": "Lc 1, 38" },
+      "estampaFrente": "FIAT",
+      "badge": { "texto": "Esgotado", "tipo": "muted" },
+      "esgotado": true
+    },
+    {
+      "slug": "quadro-magnificat",
+      "nome": "Quadro “Magnificat”",
+      "categoria": "quadros",
+      "formato": "A3 · 29,7 × 42 cm",
+      "preco": 119.9,
+      "arte": { "titulo": "Magnificat", "referencia": "Lc 1, 46" },
+      "badge": { "texto": "Advento", "tipo": "accent" },
+      "esgotado": false
+    },
+    {
+      "slug": "quadro-lumen",
+      "nome": "Quadro “Lumen”",
+      "categoria": "quadros",
+      "formato": "A3 · 29,7 × 42 cm",
+      "preco": 119.9,
+      "arte": { "titulo": "Lumen", "traducao": "Luz" },
+      "badge": null,
+      "esgotado": false
+    }
+  ],
+  "colecaoExemplo": {
+    "slug": "advento",
+    "titulo": "Advento",
+    "descricao": "Camisetas e quadros para as quatro semanas de espera antes do Natal."
+  },
+  "pedidoExemplo": {
+    "codigo": "VN-1042",
+    "itens": [
+      { "slug": "oversized-veni-sancte", "cor": "off-white", "tamanho": "G", "quantidade": 1 },
+      { "slug": "regular-pax", "cor": "areia", "tamanho": "M", "quantidade": 1 }
+    ],
+    "subtotal": 239.8,
+    "frete": 18.9,
+    "descontoPix": 11.99,
+    "totalPix": 246.71,
+    "totalCartao": 258.7,
+    "parcelaCartao3x": 86.23
+  }
+}
