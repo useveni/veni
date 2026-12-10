@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { sendTrackingEmail } from "@/lib/email";
+import { sendOrderDeliveredEmail, sendTrackingEmail } from "@/lib/email";
 import {
   getOrderByCode,
   markDeliveryProcessed,
@@ -89,6 +89,12 @@ export async function POST(request: NextRequest) {
 
   if (updated && nextStatus === "shipped" && order.status !== "shipped") {
     await sendTrackingEmail(updated);
+  } else if (
+    updated &&
+    nextStatus === "delivered" &&
+    order.status !== "delivered"
+  ) {
+    await sendOrderDeliveredEmail(updated);
   }
 
   return NextResponse.json({ ok: true });

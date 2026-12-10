@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { OrderConfirmationClient } from "@/components/commerce/OrderConfirmationClient";
 import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
 import { isMercadoPagoDryRun } from "@/lib/mercadopago";
+import { canAccessOrder } from "@/lib/order-access";
 import { getOrderByCode, sanitizeOrderForPublic } from "@/lib/orders-store";
 
 interface PageProps {
@@ -22,6 +23,11 @@ export default async function PedidoCodigoPage({ params }: PageProps) {
   const { codigo } = await params;
   const order = await getOrderByCode(codigo);
   if (!order) notFound();
+
+  const allowed = await canAccessOrder(order);
+  if (!allowed) {
+    redirect(`/rastrear?codigo=${encodeURIComponent(order.code)}`);
+  }
 
   return (
     <>

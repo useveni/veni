@@ -12,6 +12,7 @@ import {
   sendPaymentConfirmedEmail,
 } from "@/lib/email";
 import { createCardPayment, createPixPayment } from "@/lib/mercadopago";
+import { grantOrderAccessCookie } from "@/lib/order-access";
 import {
   createOrderRecord,
   sanitizeOrderForPublic,
@@ -320,6 +321,9 @@ export async function POST(request: NextRequest) {
   } catch {
     // non-fatal
   }
+
+  // Permite que o comprador convidado visualize e acompanhe este pedido recém-criado
+  await grantOrderAccessCookie(order.code);
 
   return NextResponse.json({
     order: sanitizeOrderForPublic(order),

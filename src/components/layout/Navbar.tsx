@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useAuth } from "@/components/auth/AuthProvider";
 import { Wordmark } from "@/components/brand/Wordmark";
 import { useCart } from "@/components/commerce/CartProvider";
 import { BagIcon, CloseIcon, MenuIcon, SearchIcon } from "@/components/ui/Icons";
@@ -20,21 +21,13 @@ export function Navbar({ announce = true }: NavbarProps) {
   const [searchOpen, setSearchOpen] = useState(false);
   const [query, setQuery] = useState("");
   const [accountOpen, setAccountOpen] = useState(false);
-  const [user, setUser] = useState<{ name: string | null; email: string } | null>(
-    null,
-  );
+  const { user, ready: authReady, logout } = useAuth();
   const accountRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     setMenuOpen(false);
     setSearchOpen(false);
     setAccountOpen(false);
-    fetch("/api/account/me")
-      .then((r) => r.json())
-      .then((d: { user?: { name: string | null; email: string } | null }) => {
-        setUser(d.user ?? null);
-      })
-      .catch(() => {});
   }, [pathname]);
 
   useEffect(() => {
@@ -57,8 +50,7 @@ export function Navbar({ announce = true }: NavbarProps) {
 
   const handleLogout = async () => {
     setAccountOpen(false);
-    await fetch("/api/auth/logout", { method: "POST" });
-    setUser(null);
+    await logout();
     router.push("/");
     router.refresh();
   };
@@ -206,7 +198,13 @@ export function Navbar({ announce = true }: NavbarProps) {
               )}
             </button>
 
-            {user ? (
+            {!authReady ? (
+              <span
+                className="vn-nav__desktop-only"
+                aria-hidden="true"
+                style={{ width: 44, height: 34, display: "inline-block" }}
+              />
+            ) : user ? (
               <div ref={accountRef} style={{ position: "relative" }}>
                 <button
                   type="button"

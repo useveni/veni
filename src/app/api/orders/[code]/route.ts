@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
-import { onlyDigits } from "@/lib/commerce";
 import { isMercadoPagoDryRun } from "@/lib/mercadopago";
+import { canAccessOrder } from "@/lib/order-access";
 import { getOrderByCode, sanitizeOrderForPublic } from "@/lib/orders-store";
 
 export async function GET(
@@ -17,22 +17,18 @@ export async function GET(
     );
   }
 
-  const identity = request.nextUrl.searchParams.get("identity")?.trim();
-  if (identity !== undefined && identity !== null && identity !== "") {
-    const emailMatch =
-      order.customer.email.toLowerCase() === identity.toLowerCase();
-    const cpfDigits = onlyDigits(identity);
-    const cpfMatch = cpfDigits.length === 11 && order.customer.cpf === cpfDigits;
+  const identity = request.nextUrl.searchParams.get("identity")?.trim() || null;
+  const allowed = await canAccessOrder(order, identity);
 
-    if (!emailMatch && !cpfMatch) {
-      return NextResponse.json(
-        {
-          error:
-            "Os dados informados não conferem com este pedido. Confira o e-mail ou CPF usado na compra.",
-        },
-        { status: 403 },
-      );
-    }
+  if (!allowed) {
+    return NextResponse.json(
+      {
+        error: identity
+          ? "Os dados informados não conferem com este pedido. Confira o e-mail ou CPF usado na compra."
+          : "Informe o e-mail ou CPF usado na compra para consultar este pedido.",
+      },
+      { status: 403 },
+    );
   }
 
   return NextResponse.json({

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Instrument_Serif, Inter } from "next/font/google";
 import type { ReactNode } from "react";
+import { AuthProvider } from "@/components/auth/AuthProvider";
 import { CartProvider } from "@/components/commerce/CartProvider";
 import { GlobalOverlays } from "@/components/layout/GlobalOverlays";
 import "./globals.css";
@@ -68,12 +69,14 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       data-theme="light"
     >
       <body>
-        <CartProvider>
-          <div className="vn-root">
-            {children}
-            <GlobalOverlays />
-          </div>
-        </CartProvider>
+        <AuthProvider>
+          <CartProvider>
+            <div className="vn-root">
+              {children}
+              <GlobalOverlays />
+            </div>
+          </CartProvider>
+        </AuthProvider>
       </body>
     </html>
   );
