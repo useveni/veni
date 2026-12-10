@@ -25,6 +25,10 @@ async function sendEmail(to: string, subject: string, html: string) {
   }
 }
 
+function emailPreheader(text: string) {
+  return `<div style="display: none; max-height: 0; overflow: hidden; mso-hide: all;">${text}${"&nbsp;&zwnj;".repeat(40)}</div>`;
+}
+
 function emailHeader(siteUrl: string) {
   return `
         <table role="presentation" cellpadding="0" cellspacing="0" style="margin: 0 0 24px;">
@@ -40,9 +44,10 @@ function emailHeader(siteUrl: string) {
 }
 
 export async function sendOrderReceivedEmail(order: OrderRecord) {
-  const subject = `Pedido #${order.code} recebido · Veni`;
+  const subject = `Recebemos seu pedido #${order.code}`;
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://useveni.com.br";
   const html = `
+    ${emailPreheader(`Assim que o pagamento de ${formatBRL(order.totals.total)} aprovar, iniciamos a produção.`)}
     <div style="font-family: Inter, Arial, sans-serif; color: #2B2925; background: #EEEAE2; padding: 32px;">
       <div style="max-width: 560px; margin: 0 auto; background: #F8F6F1; padding: 32px;">
         ${emailHeader(siteUrl)}
@@ -62,9 +67,10 @@ export async function sendOrderReceivedEmail(order: OrderRecord) {
 }
 
 export async function sendPaymentConfirmedEmail(order: OrderRecord) {
-  const subject = `Pagamento confirmado · Pedido #${order.code} em produção · Veni`;
+  const subject = `Seu pedido #${order.code} entrou em produção`;
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://useveni.com.br";
   const html = `
+    ${emailPreheader(`Pagamento de ${formatBRL(order.totals.total)} aprovado. Prazo: 3 a 5 dias úteis.`)}
     <div style="font-family: Inter, Arial, sans-serif; color: #2B2925; background: #EEEAE2; padding: 32px;">
       <div style="max-width: 560px; margin: 0 auto; background: #F8F6F1; padding: 32px;">
         ${emailHeader(siteUrl)}
@@ -84,9 +90,10 @@ export async function sendPaymentConfirmedEmail(order: OrderRecord) {
 }
 
 export async function sendLoginCodeEmail(email: string, code: string) {
-  const subject = `${code} é o seu código de acesso · Veni`;
+  const subject = `${code} é o seu código de acesso`;
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://useveni.com.br";
   const html = `
+    ${emailPreheader("Use este código para entrar na sua conta Veni. Expira em 10 minutos.")}
     <div style="font-family: Inter, Arial, sans-serif; color: #2B2925; background: #EEEAE2; padding: 32px;">
       <div style="max-width: 560px; margin: 0 auto; background: #F8F6F1; padding: 32px;">
         ${emailHeader(siteUrl)}
@@ -107,9 +114,10 @@ export async function sendLoginCodeEmail(email: string, code: string) {
 }
 
 export async function sendTrackingEmail(order: OrderRecord) {
-  const subject = `Pedido #${order.code} enviado · Veni`;
+  const subject = `Seu pedido #${order.code} foi enviado`;
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://useveni.com.br";
   const html = `
+    ${emailPreheader("Acompanhe a entrega com o código de rastreio.")}
     <div style="font-family: Inter, Arial, sans-serif; color: #2B2925; background: #EEEAE2; padding: 32px;">
       <div style="max-width: 560px; margin: 0 auto; background: #F8F6F1; padding: 32px;">
         ${emailHeader(siteUrl)}
