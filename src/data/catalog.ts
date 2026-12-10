@@ -98,25 +98,27 @@ export const COLOR_FILTERS = [
 ] as const;
 
 export const SIZE_CHART = {
-  note: "Medidas da peça, em centímetros, com a camiseta esticada sobre uma superfície plana.",
-  modelRef: "Modelo tem 1,78 m e veste G.",
+  note: "Medidas reais da peça, em centímetros, com a camiseta esticada sobre uma superfície plana.",
+  modelRef: "Compare com uma camiseta sua que veste bem.",
   oversizedTip:
-    "A modelagem já é ampla. Prefere menos folga? Escolha um tamanho abaixo do seu.",
+    "A modelagem oversized já é ampla. Prefere menos folga? Escolha um tamanho abaixo do seu.",
   regularTip:
-    "Modelagem tradicional. Entre dois tamanhos, escolha o maior.",
+    "Modelagem tradicional ajustada. Entre dois tamanhos, escolha o maior.",
   oversized: [
-    { size: "P", largura: "[00]", comprimento: "[00]", manga: "[00]" },
-    { size: "M", largura: "[00]", comprimento: "[00]", manga: "[00]" },
-    { size: "G", largura: "[00]", comprimento: "[00]", manga: "[00]" },
-    { size: "GG", largura: "[00]", comprimento: "[00]", manga: "[00]" },
-    { size: "XGG", largura: "[00]", comprimento: "[00]", manga: "[00]" },
+    { size: "PP", largura: "55", comprimento: "70,5" },
+    { size: "P", largura: "58", comprimento: "73" },
+    { size: "M", largura: "61", comprimento: "75,5" },
+    { size: "G", largura: "64", comprimento: "78" },
+    { size: "GG", largura: "67", comprimento: "80,5" },
+    { size: "G1", largura: "70", comprimento: "84" },
+    { size: "G2", largura: "73", comprimento: "86,5" },
+    { size: "G3", largura: "76", comprimento: "89" },
   ],
   regular: [
-    { size: "P", largura: "[00]", comprimento: "[00]", manga: "[00]" },
-    { size: "M", largura: "[00]", comprimento: "[00]", manga: "[00]" },
-    { size: "G", largura: "[00]", comprimento: "[00]", manga: "[00]" },
-    { size: "GG", largura: "[00]", comprimento: "[00]", manga: "[00]" },
-    { size: "XGG", largura: "[00]", comprimento: "[00]", manga: "[00]" },
+    { size: "P", largura: "49,5", comprimento: "70,5" },
+    { size: "M", largura: "52,5", comprimento: "72" },
+    { size: "G", largura: "54", comprimento: "76" },
+    { size: "GG", largura: "60,5", comprimento: "81,5" },
   ],
 } as const;
 
@@ -128,13 +130,13 @@ const DEFAULT_SHIPPING_COPY =
   "Cada peça é produzida depois do seu pedido, em 3 a 5 dias úteis. O código de rastreio chega por e-mail assim que ela é postada. Você tem 7 dias depois de receber para trocar ou devolver.";
 
 const OVERSIZED_FABRIC_COPY =
-  "100% algodão, malha de 180 g/m². Modelagem ampla, com ombro caído e comprimento um pouco maior. Estampa em DTF, que acompanha o tecido sem endurecer. Lave do avesso em água fria, não use alvejante, seque à sombra e não passe o ferro sobre a estampa.";
+  "Malha 100% algodão fio 30.1 penteado com gramatura de 180 g/m². Modelagem oversized ampla, ombro caído e bom caimento sem pesar no corpo. Estampa em DTF de alta definição. Lave do avesso em água fria, não use alvejante, seque à sombra e não passe o ferro sobre a estampa.";
 
 const REGULAR_FABRIC_COPY =
-  "100% algodão penteado. Modelagem tradicional com caimento reto para uso diário. Estampa em DTF de alta definição. Lave do avesso em água fria, não use alvejante e não passe o ferro sobre a estampa.";
+  "Malha 100% algodão fio 30.1 penteado com toque macio. Modelagem tradicional ajustada, gola ribana canelada e reforço ombro a ombro para durar no uso diário. Estampa em DTF de alta definição. Lave do avesso em água fria, não use alvejante e não passe o ferro sobre a estampa.";
 
 const FRAME_FABRIC_COPY =
-  "Impressão em papel fosco de alta gramatura, formato A3 (29,7 × 42 cm) ou A4 (21 × 29,7 cm), com acabamento limpo pronto para emoldurar ou já com moldura reta em madeira preta.";
+  "Quadro com moldura filete fina (preta, natural ou tabaco), pôster impresso em papel premium de alta definição, proteção em vidro acrílico e gancho traseiro pronto para pendurar.";
 
 export const PRODUCTS: Product[] = [
   {

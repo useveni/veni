@@ -188,24 +188,6 @@ export function SizeChartModal({
             >
               B
             </text>
-            <line
-              x1="146"
-              y1="32"
-              x2="164"
-              y2="68"
-              stroke="var(--accent)"
-              strokeWidth="1.2"
-            />
-            <text
-              x="166"
-              y="48"
-              fontFamily="Inter, Arial, sans-serif"
-              fontSize="11"
-              fontWeight="600"
-              fill="var(--accent)"
-            >
-              C
-            </text>
           </svg>
           <dl
             style={{
@@ -220,9 +202,7 @@ export function SizeChartModal({
             <dt style={{ fontWeight: 600, color: "var(--accent)" }}>A</dt>
             <dd style={{ margin: 0 }}>Largura do peito (de cava a cava)</dd>
             <dt style={{ fontWeight: 600, color: "var(--accent)" }}>B</dt>
-            <dd style={{ margin: 0 }}>Comprimento (do ombro à barra)</dd>
-            <dt style={{ fontWeight: 600, color: "var(--accent)" }}>C</dt>
-            <dd style={{ margin: 0 }}>Manga (da costura do ombro à barra)</dd>
+            <dd style={{ margin: 0 }}>Altura / comprimento (do ombro à barra)</dd>
           </dl>
         </div>
 
@@ -248,11 +228,8 @@ export function SizeChartModal({
                 <th style={{ padding: "10px 8px", fontWeight: 500, color: "var(--ink)" }}>
                   A · Largura
                 </th>
-                <th style={{ padding: "10px 8px", fontWeight: 500, color: "var(--ink)" }}>
-                  B · Comprimento
-                </th>
                 <th style={{ padding: "10px 0 10px 8px", fontWeight: 500, color: "var(--ink)" }}>
-                  C · Manga
+                  B · Altura
                 </th>
               </tr>
             </thead>
@@ -274,8 +251,7 @@ export function SizeChartModal({
                     {r.size}
                   </th>
                   <td style={{ padding: "12px 8px" }}>{r.largura} cm</td>
-                  <td style={{ padding: "12px 8px" }}>{r.comprimento} cm</td>
-                  <td style={{ padding: "12px 0 12px 8px" }}>{r.manga} cm</td>
+                  <td style={{ padding: "12px 0 12px 8px" }}>{r.comprimento} cm</td>
                 </tr>
               ))}
             </tbody>
