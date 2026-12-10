@@ -25,13 +25,27 @@ async function sendEmail(to: string, subject: string, html: string) {
   }
 }
 
+function emailHeader(siteUrl: string) {
+  return `
+        <table role="presentation" cellpadding="0" cellspacing="0" style="margin: 0 0 24px;">
+          <tr>
+            <td style="vertical-align: middle; padding-right: 12px;">
+              <img src="${siteUrl}/brand/veni-mark-light.jpg" alt="Veni" width="32" height="32" style="display: block; width: 32px; height: 32px; border: 1px solid #DDD6C9;" />
+            </td>
+            <td style="vertical-align: middle;">
+              <span style="font-family: Georgia, serif; letter-spacing: 0.34em; font-size: 18px; color: #1C1B19;">VENI</span>
+            </td>
+          </tr>
+        </table>`;
+}
+
 export async function sendOrderReceivedEmail(order: OrderRecord) {
   const subject = `Pedido #${order.code} recebido · Veni`;
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://useveni.com.br";
   const html = `
     <div style="font-family: Inter, Arial, sans-serif; color: #2B2925; background: #EEEAE2; padding: 32px;">
       <div style="max-width: 560px; margin: 0 auto; background: #F8F6F1; padding: 32px;">
-        <p style="font-family: Georgia, serif; letter-spacing: 0.34em; font-size: 20px; color: #1C1B19; margin: 0 0 24px;">VENI</p>
+        ${emailHeader(siteUrl)}
         <h1 style="font-family: Georgia, serif; font-weight: 400; font-size: 32px; color: #1C1B19; margin: 0 0 12px;">Pedido recebido.</h1>
         <p style="font-size: 15px; line-height: 1.6; margin: 0 0 20px;">
           Recebemos o seu pedido <strong>#${order.code}</strong> no valor de <strong>${formatBRL(order.totals.total)}</strong>.
@@ -53,7 +67,7 @@ export async function sendPaymentConfirmedEmail(order: OrderRecord) {
   const html = `
     <div style="font-family: Inter, Arial, sans-serif; color: #2B2925; background: #EEEAE2; padding: 32px;">
       <div style="max-width: 560px; margin: 0 auto; background: #F8F6F1; padding: 32px;">
-        <p style="font-family: Georgia, serif; letter-spacing: 0.34em; font-size: 20px; color: #1C1B19; margin: 0 0 24px;">VENI</p>
+        ${emailHeader(siteUrl)}
         <h1 style="font-family: Georgia, serif; font-weight: 400; font-size: 32px; color: #1C1B19; margin: 0 0 12px;">Pagamento confirmado.</h1>
         <p style="font-size: 15px; line-height: 1.6; margin: 0 0 20px;">
           Confirmamos o pagamento do seu pedido <strong>#${order.code}</strong> no valor de <strong>${formatBRL(order.totals.total)}</strong>.
@@ -71,10 +85,11 @@ export async function sendPaymentConfirmedEmail(order: OrderRecord) {
 
 export async function sendLoginCodeEmail(email: string, code: string) {
   const subject = `${code} é o seu código de acesso · Veni`;
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://useveni.com.br";
   const html = `
     <div style="font-family: Inter, Arial, sans-serif; color: #2B2925; background: #EEEAE2; padding: 32px;">
       <div style="max-width: 560px; margin: 0 auto; background: #F8F6F1; padding: 32px;">
-        <p style="font-family: Georgia, serif; letter-spacing: 0.34em; font-size: 20px; color: #1C1B19; margin: 0 0 24px;">VENI</p>
+        ${emailHeader(siteUrl)}
         <h1 style="font-family: Georgia, serif; font-weight: 400; font-size: 28px; color: #1C1B19; margin: 0 0 12px;">Seu código de acesso.</h1>
         <p style="font-size: 15px; line-height: 1.6; margin: 0 0 20px;">
           Use o código abaixo para entrar na sua conta Veni. Ele expira em 10 minutos.
@@ -97,7 +112,7 @@ export async function sendTrackingEmail(order: OrderRecord) {
   const html = `
     <div style="font-family: Inter, Arial, sans-serif; color: #2B2925; background: #EEEAE2; padding: 32px;">
       <div style="max-width: 560px; margin: 0 auto; background: #F8F6F1; padding: 32px;">
-        <p style="font-family: Georgia, serif; letter-spacing: 0.34em; font-size: 20px; color: #1C1B19; margin: 0 0 24px;">VENI</p>
+        ${emailHeader(siteUrl)}
         <h1 style="font-family: Georgia, serif; font-weight: 400; font-size: 32px; color: #1C1B19; margin: 0 0 12px;">Pedido enviado.</h1>
         <p style="font-size: 15px; line-height: 1.6; margin: 0 0 16px;">
           O pedido <strong>#${order.code}</strong> foi postado${order.shipping.carrier ? ` via ${order.shipping.carrier}` : ""}.

@@ -30,12 +30,33 @@ export const metadata: Metadata = {
   metadataBase: new URL(
     process.env.NEXT_PUBLIC_SITE_URL || "https://useveni.com.br",
   ),
+  icons: {
+    icon: [
+      {
+        url: "/brand/veni-mark-light.jpg",
+        media: "(prefers-color-scheme: light)",
+      },
+      {
+        url: "/brand/veni-mark-dark.jpg",
+        media: "(prefers-color-scheme: dark)",
+      },
+    ],
+    apple: "/brand/veni-mark-light.jpg",
+  },
   openGraph: {
     title: "Veni: camisetas e quadros católicos",
     description:
       "Desenho limpo, algodão pesado e produção sob demanda no Brasil.",
     locale: "pt_BR",
     type: "website",
+    images: [
+      {
+        url: "/brand/veni-mark-light.jpg",
+        width: 1024,
+        height: 1024,
+        alt: "Veni",
+      },
+    ],
   },
 };
 
