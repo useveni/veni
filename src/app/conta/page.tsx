@@ -346,7 +346,7 @@ export default function ContaPage() {
           </section>
 
           {/* Meus dados e endereço */}
-          <section>
+          <section id="dados">
             <h2 className="t-h2" style={{ margin: "0 0 20px", color: "var(--ink)" }}>
               Dados e endereço salvo
             </h2>

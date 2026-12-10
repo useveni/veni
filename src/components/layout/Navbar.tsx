@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { useEffect, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Wordmark } from "@/components/brand/Wordmark";
 import { useCart } from "@/components/commerce/CartProvider";
 import { BagIcon, CloseIcon, MenuIcon, SearchIcon } from "@/components/ui/Icons";
@@ -19,11 +19,53 @@ export function Navbar({ announce = true }: NavbarProps) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [query, setQuery] = useState("");
+  const [accountOpen, setAccountOpen] = useState(false);
+  const [user, setUser] = useState<{ name: string | null; email: string } | null>(
+    null,
+  );
+  const accountRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     setMenuOpen(false);
     setSearchOpen(false);
+    setAccountOpen(false);
+    fetch("/api/account/me")
+      .then((r) => r.json())
+      .then((d: { user?: { name: string | null; email: string } | null }) => {
+        setUser(d.user ?? null);
+      })
+      .catch(() => {});
   }, [pathname]);
+
+  useEffect(() => {
+    if (!accountOpen) return;
+    const onClickOutside = (e: MouseEvent) => {
+      if (accountRef.current && !accountRef.current.contains(e.target as Node)) {
+        setAccountOpen(false);
+      }
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setAccountOpen(false);
+    };
+    window.addEventListener("mousedown", onClickOutside);
+    window.addEventListener("keydown", onKey);
+    return () => {
+      window.removeEventListener("mousedown", onClickOutside);
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [accountOpen]);
+
+  const handleLogout = async () => {
+    setAccountOpen(false);
+    await fetch("/api/auth/logout", { method: "POST" });
+    setUser(null);
+    router.push("/");
+    router.refresh();
+  };
+
+  const userInitial = (user?.name?.trim() || user?.email || "V")
+    .charAt(0)
+    .toUpperCase();
 
   useEffect(() => {
     if (!menuOpen) return;
@@ -127,18 +169,6 @@ export function Navbar({ announce = true }: NavbarProps) {
               Rastrear
             </Link>
 
-            <Link
-              href="/conta"
-              className="vn-nav__desktop-only"
-              aria-current={
-                pathname === "/conta" || pathname === "/entrar"
-                  ? "page"
-                  : undefined
-              }
-            >
-              Conta
-            </Link>
-
             <button
               type="button"
               className="vn-nav__desktop-only"
@@ -175,6 +205,161 @@ export function Navbar({ announce = true }: NavbarProps) {
                 </span>
               )}
             </button>
+
+            {user ? (
+              <div ref={accountRef} style={{ position: "relative" }}>
+                <button
+                  type="button"
+                  onClick={() => setAccountOpen((v) => !v)}
+                  aria-label="Menu da conta"
+                  aria-expanded={accountOpen}
+                  aria-haspopup="menu"
+                  style={{
+                    width: 34,
+                    height: 34,
+                    minHeight: 34,
+                    padding: 0,
+                    borderRadius: "50%",
+                    background: "var(--ink)",
+                    color: "var(--bg)",
+                    border: "var(--hairline) solid var(--ink)",
+                    display: "inline-flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    fontFamily: "var(--font-serif)",
+                    fontSize: 17,
+                    lineHeight: 1,
+                    cursor: "pointer",
+                  }}
+                >
+                  {userInitial}
+                </button>
+
+                {accountOpen && (
+                  <div
+                    role="menu"
+                    style={{
+                      position: "absolute",
+                      top: "calc(100% + 10px)",
+                      right: 0,
+                      width: 220,
+                      background: "var(--surface)",
+                      border: "var(--hairline) solid var(--border)",
+                      boxShadow: "0 12px 32px rgba(28, 27, 25, 0.08)",
+                      zIndex: 60,
+                      padding: "8px 0",
+                      display: "flex",
+                      flexDirection: "column",
+                    }}
+                  >
+                    <div
+                      style={{
+                        padding: "10px 16px 12px",
+                        borderBottom: "var(--hairline) solid var(--border)",
+                      }}
+                    >
+                      <div
+                        style={{
+                          fontSize: 13,
+                          fontWeight: 500,
+                          color: "var(--ink)",
+                          overflow: "hidden",
+                          textOverflow: "ellipsis",
+                          whiteSpace: "nowrap",
+                        }}
+                      >
+                        {user.name || "Minha conta"}
+                      </div>
+                      <div
+                        style={{
+                          fontSize: 12,
+                          color: "var(--stone)",
+                          overflow: "hidden",
+                          textOverflow: "ellipsis",
+                          whiteSpace: "nowrap",
+                        }}
+                      >
+                        {user.email}
+                      </div>
+                    </div>
+
+                    <Link
+                      href="/conta"
+                      role="menuitem"
+                      onClick={() => setAccountOpen(false)}
+                      style={{
+                        padding: "10px 16px",
+                        fontSize: 14,
+                        color: "var(--ink)",
+                        textDecoration: "none",
+                      }}
+                    >
+                      Meus pedidos
+                    </Link>
+                    <Link
+                      href="/conta#dados"
+                      role="menuitem"
+                      onClick={() => setAccountOpen(false)}
+                      style={{
+                        padding: "10px 16px",
+                        fontSize: 14,
+                        color: "var(--ink)",
+                        textDecoration: "none",
+                      }}
+                    >
+                      Dados e endereço
+                    </Link>
+                    <Link
+                      href="/rastrear"
+                      role="menuitem"
+                      onClick={() => setAccountOpen(false)}
+                      style={{
+                        padding: "10px 16px",
+                        fontSize: 14,
+                        color: "var(--ink)",
+                        textDecoration: "none",
+                      }}
+                    >
+                      Rastrear pedido
+                    </Link>
+
+                    <div
+                      style={{
+                        marginTop: 4,
+                        paddingTop: 4,
+                        borderTop: "var(--hairline) solid var(--border)",
+                      }}
+                    >
+                      <button
+                        type="button"
+                        role="menuitem"
+                        onClick={handleLogout}
+                        style={{
+                          width: "100%",
+                          textAlign: "left",
+                          padding: "10px 16px",
+                          fontSize: 14,
+                          color: "var(--accent)",
+                          background: "transparent",
+                          border: 0,
+                          cursor: "pointer",
+                        }}
+                      >
+                        Sair
+                      </button>
+                    </div>
+                  </div>
+                )}
+              </div>
+            ) : (
+              <Link
+                href="/entrar"
+                className="vn-nav__desktop-only"
+                aria-current={pathname === "/entrar" ? "page" : undefined}
+              >
+                Entrar
+              </Link>
+            )}
           </div>
         </div>
       </header>

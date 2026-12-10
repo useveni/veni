@@ -407,7 +407,7 @@ body {
 }
 
 .vn-nav__mobile-only {
-  display: none;
+  display: none !important;
 }
 
 .vn-nav__desktop-wordmark {
@@ -442,10 +442,10 @@ body {
   .vn-nav__links,
   .vn-nav__desktop-only,
   .vn-nav__desktop-wordmark {
-    display: none;
+    display: none !important;
   }
   .vn-nav__mobile-only {
-    display: inline-flex;
+    display: inline-flex !important;
   }
   .vn-nav__mobile-wordmark {
     display: inline-flex;
