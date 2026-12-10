@@ -4,6 +4,10 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useState, type FormEvent } from "react";
 import { useCart } from "@/components/commerce/CartProvider";
+import {
+  MercadoPagoCardBrick,
+  type CardBrickSubmitData,
+} from "@/components/commerce/MercadoPagoCardBrick";
 import { ProductArt } from "@/components/commerce/ProductArt";
 import { CheckoutHeader } from "@/components/layout/CheckoutHeader";
 import { STORE_RULES, getProductBySlug } from "@/data/catalog";
@@ -71,6 +75,21 @@ export default function CheckoutPage() {
   const [mobileSummaryOpen, setMobileSummaryOpen] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const [mpPublicKey, setMpPublicKey] = useState(
+    process.env.NEXT_PUBLIC_MP_PUBLIC_KEY || "",
+  );
+
+  useEffect(() => {
+    if (mpPublicKey) return;
+    fetch("/api/config/payments")
+      .then((r) => r.json())
+      .then((d: { mpPublicKey?: string }) => {
+        if (d.mpPublicKey) setMpPublicKey(d.mpPublicKey);
+      })
+      .catch(() => {
+        // keep fallback
+      });
+  }, [mpPublicKey]);
 
   const detailedItems = useMemo(() => {
     return items
@@ -144,16 +163,26 @@ export default function CheckoutPage() {
     };
   }, [cep, items]);
 
-  const handleSubmit = async (e: FormEvent) => {
-    e.preventDefault();
+  const submitOrder = async (cardData?: CardBrickSubmitData) => {
     setErrorMsg(null);
 
+    if (!name.trim() || !email.trim() || onlyDigits(whatsapp).length < 10) {
+      setErrorMsg("Preencha seu nome, e-mail e WhatsApp antes de finalizar.");
+      return;
+    }
     if (!isValidCPF(cpf)) {
       setErrorMsg("Confira o CPF informado. Ele precisa ter 11 dígitos válidos.");
       return;
     }
-    if (onlyDigits(cep).length !== 8) {
-      setErrorMsg("Informe um CEP válido com 8 dígitos.");
+    if (
+      onlyDigits(cep).length !== 8 ||
+      !street.trim() ||
+      !number.trim() ||
+      !neighborhood.trim() ||
+      !city.trim() ||
+      stateUf.trim().length !== 2
+    ) {
+      setErrorMsg("Preencha o endereço completo de entrega (CEP, rua, número, bairro, cidade e UF).");
       return;
     }
 
@@ -180,7 +209,10 @@ export default function CheckoutPage() {
           },
           shippingMethodId,
           paymentMethod,
-          card: paymentMethod === "card" ? { installments } : undefined,
+          card:
+            paymentMethod === "card"
+              ? cardData ?? { installments }
+              : undefined,
           couponCode,
           items: items.map((i) => ({
             slug: i.slug,
@@ -210,6 +242,12 @@ export default function CheckoutPage() {
       setErrorMsg("Falha na comunicação com o servidor. Tente novamente.");
       setSubmitting(false);
     }
+  };
+
+  const handleSubmit = async (e: FormEvent) => {
+    e.preventDefault();
+    if (paymentMethod === "card" && mpPublicKey) return;
+    await submitOrder();
   };
 
   if (hydrated && detailedItems.length === 0) {
@@ -889,44 +927,54 @@ export default function CheckoutPage() {
                   </select>
                 </div>
 
-                <div
-                  id="cardPaymentBrick_container"
-                  style={{
-                    minHeight: 160,
-                    border: "var(--hairline) dashed var(--stone)",
-                    display: "flex",
-                    flexDirection: "column",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    gap: 6,
-                    padding: 20,
-                    textAlign: "center",
-                  }}
-                >
-                  <span
+                {mpPublicKey ? (
+                  <MercadoPagoCardBrick
+                    publicKey={mpPublicKey}
+                    amount={totals.totalCard}
+                    payerEmail={email}
+                    payerCpf={cpf}
+                    onSubmit={submitOrder}
+                    onError={(msg) => setErrorMsg(msg)}
+                  />
+                ) : (
+                  <div
+                    id="cardPaymentBrick_container"
                     style={{
-                      fontSize: 13,
-                      fontWeight: 500,
-                      color: "var(--ink)",
+                      minHeight: 160,
+                      border: "var(--hairline) dashed var(--stone)",
+                      display: "flex",
+                      flexDirection: "column",
+                      alignItems: "center",
+                      justifyContent: "center",
+                      gap: 6,
+                      padding: 20,
+                      textAlign: "center",
                     }}
                   >
-                    Mercado Pago Bricks · Cartão de crédito
-                  </span>
-                  <span style={{ fontSize: 12, color: "var(--stone)" }}>
-                    {process.env.NEXT_PUBLIC_MP_PUBLIC_KEY
-                      ? "Pronto para tokenização segura pelo Mercado Pago."
-                      : "Ambiente de teste ativo (MP_DRY_RUN): finalize para simular a aprovação."}
-                  </span>
-                </div>
+                    <span
+                      style={{
+                        fontSize: 13,
+                        fontWeight: 500,
+                        color: "var(--ink)",
+                      }}
+                    >
+                      Mercado Pago Bricks · Cartão de crédito
+                    </span>
+                    <span style={{ fontSize: 12, color: "var(--stone)" }}>
+                      Ambiente de teste ativo (MP_DRY_RUN): finalize para simular a aprovação.
+                    </span>
+                  </div>
+                )}
               </div>
             )}
           </fieldset>
 
-          <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
-            <button
-              type="submit"
-              disabled={submitting}
-              className="vn-btn vn-btn--lg vn-btn--block vn-tabular"
+          {!(paymentMethod === "card" && mpPublicKey) && (
+            <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+              <button
+                type="submit"
+                disabled={submitting}
+                className="vn-btn vn-btn--lg vn-btn--block vn-tabular"
             >
               {submitting
                 ? "Processando pedido..."
@@ -945,6 +993,7 @@ export default function CheckoutPage() {
               <Link href="/trocas">Política de trocas</Link>.
             </p>
           </div>
+          )}
         </form>
 
         {/* Desktop sticky summary */}
