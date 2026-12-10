@@ -23,8 +23,9 @@ export async function POST(request: NextRequest) {
   const signature =
     request.headers.get("x-youdraw-signature") ||
     request.headers.get("x-hub-signature-256");
+  const timestamp = request.headers.get("x-youdraw-timestamp");
 
-  if (!verifyYouDrawWebhookSignature(rawBody, signature)) {
+  if (!verifyYouDrawWebhookSignature(rawBody, signature, timestamp)) {
     return NextResponse.json({ error: "Assinatura inválida." }, { status: 401 });
   }
 

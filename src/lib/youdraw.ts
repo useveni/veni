@@ -206,17 +206,23 @@ export async function dispatchOrderToYouDraw(order: OrderRecord): Promise<{
 export function verifyYouDrawWebhookSignature(
   rawBody: string,
   signatureHeader: string | null,
+  timestampHeader?: string | null,
 ): boolean {
   const secret = process.env.YOUDRAW_WEBHOOK_SECRET;
   if (!secret) return isDryRun();
   if (!signatureHeader) return false;
 
-  const expected = crypto
+  const trimmedSig = signatureHeader.trim();
+  const payload = timestampHeader ? `${timestampHeader}.${rawBody}` : rawBody;
+  const expectedHex = crypto
     .createHmac("sha256", secret)
-    .update(rawBody)
+    .update(payload)
     .digest("hex");
 
-  const provided = signatureHeader.replace(/^sha256=/i, "").trim();
-  if (provided.length !== expected.length) return false;
-  return crypto.timingSafeEqual(Buffer.from(provided), Buffer.from(expected));
+  const providedHex = trimmedSig.replace(/^(v1=|sha256=)/i, "");
+  if (providedHex.length !== expectedHex.length) return false;
+  return crypto.timingSafeEqual(
+    Buffer.from(providedHex),
+    Buffer.from(expectedHex),
+  );
 }
