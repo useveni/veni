@@ -67,10 +67,10 @@ export async function sendOrderReceivedEmail(order: OrderRecord) {
 }
 
 export async function sendPaymentConfirmedEmail(order: OrderRecord) {
-  const subject = `Seu pedido #${order.code} entrou em produção`;
+  const subject = `Pagamento de ${formatBRL(order.totals.total)} aprovado`;
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://useveni.com.br";
   const html = `
-    ${emailPreheader(`Pagamento de ${formatBRL(order.totals.total)} aprovado. Prazo: 3 a 5 dias úteis.`)}
+    ${emailPreheader(`Seu pedido #${order.code} entrou em produção. Prazo: 3 a 5 dias úteis.`)}
     <div style="font-family: Inter, Arial, sans-serif; color: #2B2925; background: #EEEAE2; padding: 32px;">
       <div style="max-width: 560px; margin: 0 auto; background: #F8F6F1; padding: 32px;">
         ${emailHeader(siteUrl)}
