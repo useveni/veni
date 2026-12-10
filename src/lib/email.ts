@@ -69,6 +69,28 @@ export async function sendPaymentConfirmedEmail(order: OrderRecord) {
   await sendEmail(order.customer.email, subject, html);
 }
 
+export async function sendLoginCodeEmail(email: string, code: string) {
+  const subject = `${code} é o seu código de acesso · Veni`;
+  const html = `
+    <div style="font-family: Inter, Arial, sans-serif; color: #2B2925; background: #EEEAE2; padding: 32px;">
+      <div style="max-width: 560px; margin: 0 auto; background: #F8F6F1; padding: 32px;">
+        <p style="font-family: Georgia, serif; letter-spacing: 0.34em; font-size: 20px; color: #1C1B19; margin: 0 0 24px;">VENI</p>
+        <h1 style="font-family: Georgia, serif; font-weight: 400; font-size: 28px; color: #1C1B19; margin: 0 0 12px;">Seu código de acesso.</h1>
+        <p style="font-size: 15px; line-height: 1.6; margin: 0 0 20px;">
+          Use o código abaixo para entrar na sua conta Veni. Ele expira em 10 minutos.
+        </p>
+        <p style="font-family: 'Courier New', monospace; font-size: 32px; letter-spacing: 0.25em; font-weight: 600; color: #1C1B19; background: #EEEAE2; padding: 16px 20px; text-align: center; margin: 0 0 20px;">
+          ${code}
+        </p>
+        <p style="font-size: 13px; color: #6B655C; margin: 0;">
+          Se você não solicitou este código, pode ignorar este e-mail com segurança.
+        </p>
+      </div>
+    </div>
+  `;
+  await sendEmail(email, subject, html);
+}
+
 export async function sendTrackingEmail(order: OrderRecord) {
   const subject = `Pedido #${order.code} enviado · Veni`;
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://useveni.com.br";

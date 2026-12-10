@@ -91,6 +91,49 @@ export default function CheckoutPage() {
       });
   }, [mpPublicKey]);
 
+  // Auto-fill customer info and saved address when logged in
+  useEffect(() => {
+    fetch("/api/account/me")
+      .then((r) => r.json())
+      .then(
+        (d: {
+          user?: {
+            email?: string;
+            name?: string | null;
+            cpf?: string | null;
+            whatsapp?: string | null;
+            address?: {
+              cep: string;
+              street: string;
+              number: string;
+              complement?: string;
+              neighborhood: string;
+              city: string;
+              state: string;
+            } | null;
+          } | null;
+        }) => {
+          if (!d.user) return;
+          if (d.user.name) setName((cur) => cur || d.user!.name!);
+          if (d.user.email) setEmail((cur) => cur || d.user!.email!);
+          if (d.user.cpf) setCpf((cur) => cur || formatCPF(d.user!.cpf!));
+          if (d.user.whatsapp)
+            setWhatsapp((cur) => cur || formatPhone(d.user!.whatsapp!));
+          if (d.user.address) {
+            const addr = d.user.address;
+            setCep((cur) => cur || formatCEP(addr.cep));
+            setStreet((cur) => cur || addr.street);
+            setNumber((cur) => cur || addr.number);
+            if (addr.complement) setComplement((cur) => cur || addr.complement!);
+            setNeighborhood((cur) => cur || addr.neighborhood);
+            setCity((cur) => cur || addr.city);
+            setStateUf((cur) => cur || addr.state);
+          }
+        },
+      )
+      .catch(() => {});
+  }, []);
+
   const detailedItems = useMemo(() => {
     return items
       .map((item) => {

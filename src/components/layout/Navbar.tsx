@@ -127,6 +127,18 @@ export function Navbar({ announce = true }: NavbarProps) {
               Rastrear
             </Link>
 
+            <Link
+              href="/conta"
+              className="vn-nav__desktop-only"
+              aria-current={
+                pathname === "/conta" || pathname === "/entrar"
+                  ? "page"
+                  : undefined
+              }
+            >
+              Conta
+            </Link>
+
             <button
               type="button"
               className="vn-nav__desktop-only"
@@ -309,6 +321,7 @@ export function Navbar({ announce = true }: NavbarProps) {
                 Tabela de medidas
               </button>
               {[
+                { href: "/conta", label: "Minha conta e pedidos" },
                 { href: "/rastrear", label: "Rastrear pedido" },
                 { href: "/sobre", label: "Sobre a Veni" },
                 { href: "/trocas", label: "Trocas e devoluções" },

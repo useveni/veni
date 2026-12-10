@@ -6,6 +6,7 @@ import {
   isValidCPF,
   onlyDigits,
 } from "@/lib/commerce";
+import { getCurrentUser, updateUserProfile } from "@/lib/auth";
 import {
   sendOrderReceivedEmail,
   sendPaymentConfirmedEmail,
@@ -303,6 +304,21 @@ export async function POST(request: NextRequest) {
     await sendPaymentConfirmedEmail(order);
   } else {
     await sendOrderReceivedEmail(order);
+  }
+
+  // Se o cliente estiver logado, salva automaticamente seus dados e endereço para a próxima compra
+  try {
+    const loggedUser = await getCurrentUser();
+    if (loggedUser) {
+      await updateUserProfile(loggedUser.id, {
+        name: order.customer.name,
+        cpf: order.customer.cpf,
+        whatsapp: order.customer.whatsapp,
+        address: order.address,
+      });
+    }
+  } catch {
+    // non-fatal
   }
 
   return NextResponse.json({
