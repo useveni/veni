@@ -26,7 +26,7 @@ async function sendEmail(to: string, subject: string, html: string) {
 }
 
 function emailPreheader(text: string) {
-  return `<div style="display: none; max-height: 0; overflow: hidden; mso-hide: all;">${text}${"&nbsp;&zwnj;".repeat(40)}</div>`;
+  return `<div style="display: none; max-height: 0; overflow: hidden; mso-hide: all;">${text}${"&nbsp;&zwnj;".repeat(140)}</div>`;
 }
 
 function emailHeader(siteUrl: string) {
