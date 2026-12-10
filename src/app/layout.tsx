@@ -22,8 +22,8 @@ const inter = Inter({
 
 export const metadata: Metadata = {
   title: {
-    default: "Veni: camisetas e quadros católicos",
-    template: "%s · Veni",
+    default: "Veni",
+    template: "Veni",
   },
   description:
     "Camisetas oversized de algodão pesado e quadros autorais inspirados na tradição católica. Desenho limpo, produção sob demanda no Brasil e 5% OFF no Pix.",
