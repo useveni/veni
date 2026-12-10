@@ -47,6 +47,28 @@ export async function sendOrderReceivedEmail(order: OrderRecord) {
   await sendEmail(order.customer.email, subject, html);
 }
 
+export async function sendPaymentConfirmedEmail(order: OrderRecord) {
+  const subject = `Pagamento confirmado · Pedido #${order.code} em produção · Veni`;
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://useveni.com.br";
+  const html = `
+    <div style="font-family: Inter, Arial, sans-serif; color: #2B2925; background: #EEEAE2; padding: 32px;">
+      <div style="max-width: 560px; margin: 0 auto; background: #F8F6F1; padding: 32px;">
+        <p style="font-family: Georgia, serif; letter-spacing: 0.34em; font-size: 20px; color: #1C1B19; margin: 0 0 24px;">VENI</p>
+        <h1 style="font-family: Georgia, serif; font-weight: 400; font-size: 32px; color: #1C1B19; margin: 0 0 12px;">Pagamento confirmado.</h1>
+        <p style="font-size: 15px; line-height: 1.6; margin: 0 0 20px;">
+          Confirmamos o pagamento do seu pedido <strong>#${order.code}</strong> no valor de <strong>${formatBRL(order.totals.total)}</strong>.
+          Sua peça já entrou em produção (prazo de 3 a 5 dias úteis). Assim que for postada, enviaremos o código de rastreio por aqui.
+        </p>
+        <p style="font-size: 14px; margin: 0;">
+          <a href="${siteUrl}/pedido/${order.code}" style="color: #1C1B19;">Ver detalhes do pedido</a> ·
+          <a href="${siteUrl}/rastrear?codigo=${order.code}" style="color: #1C1B19;">Acompanhar pedido</a>
+        </p>
+      </div>
+    </div>
+  `;
+  await sendEmail(order.customer.email, subject, html);
+}
+
 export async function sendTrackingEmail(order: OrderRecord) {
   const subject = `Pedido #${order.code} enviado · Veni`;
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://useveni.com.br";

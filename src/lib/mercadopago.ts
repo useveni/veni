@@ -288,7 +288,9 @@ export function verifyMercadoPagoWebhook(params: {
   );
 
   if (!parts.ts || !parts.v1) return false;
-  const manifest = `id:${params.dataId};request-id:${params.xRequestId};ts:${parts.ts};`;
+  // Mercado Pago Orders API uses alphanumeric IDs; spec requires lowercase in manifest.
+  const normalizedDataId = params.dataId.toLowerCase();
+  const manifest = `id:${normalizedDataId};request-id:${params.xRequestId};ts:${parts.ts};`;
   const expected = crypto
     .createHmac("sha256", secret)
     .update(manifest)

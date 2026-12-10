@@ -6,7 +6,10 @@ import {
   isValidCPF,
   onlyDigits,
 } from "@/lib/commerce";
-import { sendOrderReceivedEmail } from "@/lib/email";
+import {
+  sendOrderReceivedEmail,
+  sendPaymentConfirmedEmail,
+} from "@/lib/email";
 import { createCardPayment, createPixPayment } from "@/lib/mercadopago";
 import {
   createOrderRecord,
@@ -296,7 +299,11 @@ export async function POST(request: NextRequest) {
     );
   }
 
-  await sendOrderReceivedEmail(order);
+  if (order.payment.status === "approved") {
+    await sendPaymentConfirmedEmail(order);
+  } else {
+    await sendOrderReceivedEmail(order);
+  }
 
   return NextResponse.json({
     order: sanitizeOrderForPublic(order),

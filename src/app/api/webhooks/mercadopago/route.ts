@@ -8,6 +8,7 @@ import {
   markDeliveryProcessed,
   updateOrderRecord,
 } from "@/lib/orders-store";
+import { sendPaymentConfirmedEmail } from "@/lib/email";
 import { dispatchOrderToYouDraw } from "@/lib/youdraw";
 
 export async function POST(request: NextRequest) {
@@ -69,7 +70,7 @@ export async function POST(request: NextRequest) {
       };
     }
 
-    await updateOrderRecord(order.code, (cur) => ({
+    const updated = await updateOrderRecord(order.code, (cur) => ({
       ...cur,
       status: "in_production",
       paidAt: nowIso,
@@ -81,6 +82,10 @@ export async function POST(request: NextRequest) {
       },
       fulfillment,
     }));
+
+    if (updated) {
+      await sendPaymentConfirmedEmail(updated);
+    }
   }
 
   return NextResponse.json({ ok: true });

@@ -905,27 +905,29 @@ export default function CheckoutPage() {
               </>
             ) : (
               <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
-                <div className="vn-field">
-                  <label htmlFor="parcelas" className="vn-field__label">
-                    Parcelamento
-                  </label>
-                  <select
-                    id="parcelas"
-                    value={installments}
-                    onChange={(e) => setInstallments(Number(e.target.value))}
-                    className="vn-field__input"
-                  >
-                    <option value={1}>
-                      1x de {formatBRL(totals.totalCard)} sem juros
-                    </option>
-                    <option value={2}>
-                      2x de {formatBRL(totals.totalCard / 2)} sem juros
-                    </option>
-                    <option value={3}>
-                      3x de {formatBRL(totals.installment3x)} sem juros
-                    </option>
-                  </select>
-                </div>
+                {!mpPublicKey && (
+                  <div className="vn-field">
+                    <label htmlFor="parcelas" className="vn-field__label">
+                      Parcelamento
+                    </label>
+                    <select
+                      id="parcelas"
+                      value={installments}
+                      onChange={(e) => setInstallments(Number(e.target.value))}
+                      className="vn-field__input"
+                    >
+                      <option value={1}>
+                        1x de {formatBRL(totals.totalCard)} sem juros
+                      </option>
+                      <option value={2}>
+                        2x de {formatBRL(totals.totalCard / 2)} sem juros
+                      </option>
+                      <option value={3}>
+                        3x de {formatBRL(totals.installment3x)} sem juros
+                      </option>
+                    </select>
+                  </div>
+                )}
 
                 {mpPublicKey ? (
                   <MercadoPagoCardBrick
