@@ -22,18 +22,18 @@ const inter = Inter({
 
 export const metadata: Metadata = {
   title: {
-    default: "Veni — Camisetas e quadros com fé católica de verdade",
+    default: "Veni: camisetas e quadros católicos",
     template: "%s · Veni",
   },
   description:
-    "Camisetas oversized de algodão pesado e quadros autorais inspirados na tradição católica. Desenho limpo, produção sob demanda no Brasil, 5% OFF no Pix.",
+    "Camisetas oversized de algodão pesado e quadros autorais inspirados na tradição católica. Desenho limpo, produção sob demanda no Brasil e 5% OFF no Pix.",
   metadataBase: new URL(
     process.env.NEXT_PUBLIC_SITE_URL || "https://useveni.com.br",
   ),
   openGraph: {
-    title: "Veni — Camisetas e quadros com fé católica de verdade",
+    title: "Veni: camisetas e quadros católicos",
     description:
-      "Desenho limpo, algodão pesado, produção sob demanda no Brasil.",
+      "Desenho limpo, algodão pesado e produção sob demanda no Brasil.",
     locale: "pt_BR",
     type: "website",
   },

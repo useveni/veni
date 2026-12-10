@@ -16,14 +16,14 @@ export default function SobrePage() {
     >
       <p>
         Veni quer dizer “vem”, em latim. É o convite de Jesus aos primeiros
-        discípulos — “vinde e vede” (Jo 1, 39) — e a primeira palavra da oração
+        discípulos (“vinde e vede”, Jo 1, 39) e a primeira palavra da oração
         ao Espírito Santo, <em>Veni, Sancte Spiritus</em>.
       </p>
       <p>
         A marca nasceu de um incômodo simples: quase tudo o que existe de moda
         cristã no Brasil grita demais ou tem acabamento de brinde. Faltava roupa
-        de uso real — algodão pesado, corte bem pensado, desenho contido — que
-        carregasse a tradição católica sem caricatura e sem pressa.
+        de uso diário, com algodão pesado, bom corte e desenho discreto, que
+        carregasse a tradição católica sem caricatura.
       </p>
 
       <h2>Sem estoque parado</h2>

@@ -262,7 +262,7 @@ export const PRODUCTS: Product[] = [
     featured: true,
     copy: {
       fabric: FRAME_FABRIC_COPY,
-      art: "Primeira palavra do cântico de Maria em Lucas 1, 46. Composição vertical de silêncio e margem generosa, feita para conviver com madeira clara, pedra e luz de janela.",
+      art: "Primeira palavra do cântico de Maria em Lucas 1, 46. Composição vertical com margem ampla, fácil de combinar com moldura clara ou preta.",
       shipping: DEFAULT_SHIPPING_COPY,
     },
     soldOut: false,
@@ -305,7 +305,7 @@ export const PRODUCTS: Product[] = [
     featured: false,
     copy: {
       fabric: REGULAR_FABRIC_COPY,
-      art: "Pax quer dizer “paz” — saudação antiga dos mosteiros beneditinos e primeira palavra de Cristo ressuscitado aos discípulos. Discreta no peito e limpa nas costas.",
+      art: "Pax quer dizer “paz”, saudação antiga dos mosteiros beneditinos e primeira palavra de Cristo ressuscitado aos discípulos. Discreta no peito e limpa nas costas.",
       shipping: DEFAULT_SHIPPING_COPY,
     },
     soldOut: false,
@@ -376,7 +376,7 @@ export const PRODUCTS: Product[] = [
     featured: false,
     copy: {
       fabric: FRAME_FABRIC_COPY,
-      art: "Lumen quer dizer “luz”, lembrando o canto da Vigília Pascal (Lumen Christi). Desenho de contenção pensado para salas, quartos e cantos de leitura.",
+      art: "Lumen quer dizer “luz”, do canto da Vigília Pascal (Lumen Christi). Arte limpa para sala, quarto ou escritório.",
       shipping: DEFAULT_SHIPPING_COPY,
     },
     soldOut: false,

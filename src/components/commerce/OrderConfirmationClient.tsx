@@ -508,7 +508,7 @@ export function OrderConfirmationClient({ initialOrder, dryRun }: Props) {
               {order.customerName}
               <br />
               {order.address.street}, {order.address.number}
-              {order.address.complement ? ` — ${order.address.complement}` : ""}
+              {order.address.complement ? `, ${order.address.complement}` : ""}
               <br />
               {order.address.neighborhood} · {order.address.city}/
               {order.address.state} · CEP {order.address.cep}

@@ -78,7 +78,7 @@ export function ProductDetailClient({ product }: ProductDetailClientProps) {
               title={product.artTitle}
               sub={product.artSub}
               imageUrl={curColor.images?.front}
-              alt={`${product.name} — frente`}
+              alt={`${product.name}, frente`}
             />
           ),
         },
@@ -139,7 +139,7 @@ export function ProductDetailClient({ product }: ProductDetailClientProps) {
               sub={product.artSub}
               chest={product.chestText}
               imageUrl={curColor.images?.front}
-              alt={`${product.name} — frente (${curColor.label})`}
+              alt={`${product.name}, frente (${curColor.label})`}
             />
           ),
         },
@@ -156,7 +156,7 @@ export function ProductDetailClient({ product }: ProductDetailClientProps) {
               sub={product.artSub}
               chest={product.chestText}
               imageUrl={curColor.images?.back}
-              alt={`${product.name} — costas (${curColor.label})`}
+              alt={`${product.name}, costas (${curColor.label})`}
             />
           ),
         },

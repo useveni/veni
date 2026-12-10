@@ -49,7 +49,7 @@ export default function HomePage() {
                 sub={heroProduct.artSub}
                 chest={heroProduct.chestText}
                 imageUrl={heroColor.images?.back}
-                alt="Oversized Vem, e vê — estampa nas costas"
+                alt="Oversized Vem, e vê, estampa nas costas"
               />
             </Link>
             <figcaption className="vn-hero__caption">
@@ -169,8 +169,7 @@ export default function HomePage() {
                       maxWidth: 420,
                     }}
                   >
-                    Pôsteres e quadros em A3 e A4. Feitos para conviver com a
-                    casa, não só com um canto dela.
+                    Pôsteres e quadros em A3 e A4 para sala, quarto ou escritório.
                   </p>
                   <Link
                     href="/colecao/quadros"
@@ -219,7 +218,7 @@ export default function HomePage() {
                   color: "var(--ink)",
                 }}
               >
-                Sem sermão no peito. Sem estampa gritando.
+                Sem estampa gritando nem frase de efeito.
               </p>
               <p
                 style={{
@@ -230,9 +229,9 @@ export default function HomePage() {
                 }}
               >
                 Veni quer dizer “vem”, em latim. É o convite de Jesus aos
-                primeiros discípulos — “vinde e vede” — e a primeira palavra da
-                oração ao Espírito Santo. Fazemos roupas e quadros que carregam
-                essa tradição com contenção, em tecidos que duram.
+                primeiros discípulos (“vinde e vede”) e a primeira palavra da
+                oração ao Espírito Santo. Fazemos roupas e quadros sóbrios, em
+                tecidos que duram.
               </p>
               <Link
                 href="/sobre"

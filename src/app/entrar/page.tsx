@@ -101,7 +101,7 @@ export default function EntrarPage() {
           Entrar na Veni
         </h1>
         <p style={{ margin: "0 0 28px", fontSize: 15, color: "var(--stone)", lineHeight: 1.6 }}>
-          Acompanhe seus pedidos e salve seu endereço para compras mais rápidas — sem precisar lembrar senha.
+          Acompanhe seus pedidos e salve seu endereço para finalizar mais rápido, sem senha.
         </p>
 
         {errorMsg && (

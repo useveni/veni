@@ -1,0 +1,15 @@
+---
+description: Sempre revisar textos, copy, e-mails e mensagens com as skills humanizer e stop-slop (sem travessões — nem clichês de IA)
+alwaysApply: true
+---
+
+# Regras de escrita — Humanizer + Stop Slop
+
+Sempre que escrever ou revisar qualquer texto voltado ao usuário (copy do site, botões, descrições de produto, páginas institucionais, e-mails transacionais ou mensagens):
+
+1. Consulte e aplique as skills instaladas em:
+   - `C:\Users\igord\.claude\skills\stop-slop\SKILL.md`
+   - `C:\Users\igord\.claude\skills\humanizer\SKILL.md`
+2. **Nunca use travessão (`—`)** em textos de interface, copy, títulos, descrições ou respostas. Use vírgula, ponto final ou dois-pontos.
+3. Corte frases de enchimento, clichês de IA ("não é apenas X, é Y", adjetivação vazia, construções dramáticas fragmentadas, voz passiva desnecessária).
+4. Prefira português natural, direto, humano e específico.

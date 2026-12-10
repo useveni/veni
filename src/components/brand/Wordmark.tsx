@@ -32,7 +32,7 @@ export function Wordmark({
 
   if (href) {
     return (
-      <Link href={href} className={classes} aria-label="Veni — início">
+      <Link href={href} className={classes} aria-label="Veni, início">
         {inner}
       </Link>
     );

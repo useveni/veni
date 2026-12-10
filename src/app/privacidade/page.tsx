@@ -14,15 +14,15 @@ export default function PrivacidadePage() {
       <p>
         Esta política explica de forma direta quais dados coletamos quando você
         compra na Veni, por que precisamos deles e como você pode pedir acesso
-        ou exclusão a qualquer momento (Lei nº 13.709/2018 — LGPD).
+        ou exclusão a qualquer momento (Lei nº 13.709/2018, LGPD).
       </p>
 
       <h2>Quais dados coletamos</h2>
       <p>
         Coletamos apenas o necessário para produzir, faturar e entregar o seu
         pedido: nome completo, e-mail, CPF, número de WhatsApp e endereço de
-        entrega. Não armazenamos dados de cartão de crédito — todo o pagamento é
-        processado diretamente pelo Mercado Pago em ambiente criptografado.
+        entrega. Não guardamos dados de cartão de crédito. O Mercado Pago
+        processa o pagamento em ambiente criptografado.
       </p>
 
       <h2>Com quem compartilhamos</h2>

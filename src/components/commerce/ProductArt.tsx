@@ -151,7 +151,7 @@ export function ProductArt({
         <svg
           viewBox="0 0 360 450"
           role="img"
-          aria-label={alt || `${title} — ${isBack ? "costas" : "frente"}`}
+          aria-label={alt || `${title}, ${isBack ? "costas" : "frente"}`}
           style={{ width: "100%", height: "100%", display: "block" }}
         >
           <path
