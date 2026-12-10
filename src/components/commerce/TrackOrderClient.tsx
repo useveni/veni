@@ -1,7 +1,7 @@
 "use client";
 
 import { useSearchParams } from "next/navigation";
-import { useState, type FormEvent } from "react";
+import { useCallback, useEffect, useState, type FormEvent } from "react";
 import type { PublicOrderData } from "@/components/commerce/OrderConfirmationClient";
 import { OrderTimeline } from "@/components/commerce/OrderTimeline";
 import { ProductArt } from "@/components/commerce/ProductArt";
@@ -18,10 +18,9 @@ export function TrackOrderClient() {
   const [order, setOrder] = useState<PublicOrderData | null>(null);
   const [copiedTracking, setCopiedTracking] = useState(false);
 
-  const handleSearch = async (e: FormEvent) => {
-    e.preventDefault();
-    const cleanCode = code.trim().toUpperCase().replace(/^#/, "");
-    if (!cleanCode || !identity.trim()) {
+  const fetchOrder = useCallback(async (orderCode: string, userIdentity: string) => {
+    const cleanCode = orderCode.trim().toUpperCase().replace(/^#/, "");
+    if (!cleanCode || !userIdentity.trim()) {
       setError("Informe o número do pedido e o e-mail ou CPF usado na compra.");
       return;
     }
@@ -31,7 +30,7 @@ export function TrackOrderClient() {
     try {
       const res = await fetch(
         `/api/orders/${encodeURIComponent(cleanCode)}?identity=${encodeURIComponent(
-          identity.trim(),
+          userIdentity.trim(),
         )}`,
       );
       const data = (await res.json()) as {
@@ -49,6 +48,25 @@ export function TrackOrderClient() {
     } finally {
       setLoading(false);
     }
+  }, []);
+
+  useEffect(() => {
+    fetch("/api/account/me")
+      .then((r) => r.json())
+      .then((d: { user?: { email?: string } | null }) => {
+        const userEmail = d.user?.email;
+        if (!userEmail) return;
+        setIdentity(userEmail);
+        if (initialCode.trim()) {
+          void fetchOrder(initialCode, userEmail);
+        }
+      })
+      .catch(() => {});
+  }, [initialCode, fetchOrder]);
+
+  const handleSearch = async (e: FormEvent) => {
+    e.preventDefault();
+    await fetchOrder(code, identity);
   };
 
   const handleCopyTracking = async () => {
