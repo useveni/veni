@@ -192,13 +192,18 @@ export async function createCardPayment(params: {
 }): Promise<CardPaymentResult> {
   const safeInstallments = Math.min(3, Math.max(1, params.installments || 1));
 
-  if (isDryRun() || !process.env.MP_ACCESS_TOKEN || !params.token) {
+  if (isDryRun() || !process.env.MP_ACCESS_TOKEN) {
     return {
       provider: "dry_run",
       providerPaymentId: `mp-card-dry-${params.orderCode}`,
       status: "approved",
       installments: safeInstallments,
     };
+  }
+
+  // Em modo real nunca aprovar sem token: o cartão precisa ser tokenizado pelo SDK do MP.
+  if (!params.token) {
+    throw new Error("Mercado Pago Cartão: token do cartão ausente");
   }
 
   if (!params.paymentMethodId) {
