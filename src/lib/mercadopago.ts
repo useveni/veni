@@ -1,5 +1,7 @@
 import crypto from "node:crypto";
 
+const MP_ORDERS_URL = "https://api.mercadopago.com/v1/orders";
+
 function isDryRun(): boolean {
   if (process.env.MP_DRY_RUN === "false" && process.env.MP_ACCESS_TOKEN) {
     return false;
@@ -23,12 +25,104 @@ export interface CardPaymentResult {
   installments: number;
 }
 
+type NormalizedStatus = "pending" | "approved" | "rejected";
+
+interface MpOrderTransaction {
+  id?: string;
+  status?: string;
+  status_detail?: string;
+  payment_method?: {
+    id?: string;
+    type?: string;
+    installments?: number;
+    qr_code?: string;
+    qr_code_base64?: string;
+  };
+}
+
+interface MpOrder {
+  id: string;
+  status: string;
+  status_detail?: string;
+  external_reference?: string;
+  transactions?: { payments?: MpOrderTransaction[] };
+}
+
+const APPROVED_STATUSES = new Set(["processed", "approved", "accredited"]);
+const REJECTED_STATUSES = new Set([
+  "failed",
+  "rejected",
+  "canceled",
+  "cancelled",
+  "expired",
+  "refunded",
+  "charged_back",
+]);
+
+function normalizeOrderStatus(order: MpOrder): NormalizedStatus {
+  const txStatus = order.transactions?.payments?.[0]?.status ?? "";
+  if (APPROVED_STATUSES.has(order.status) || APPROVED_STATUSES.has(txStatus)) {
+    return "approved";
+  }
+  if (REJECTED_STATUSES.has(order.status) || REJECTED_STATUSES.has(txStatus)) {
+    return "rejected";
+  }
+  return "pending";
+}
+
+function splitName(fullName: string): { firstName: string; lastName: string } {
+  const [firstName, ...rest] = fullName.trim().split(/\s+/);
+  return { firstName, lastName: rest.join(" ") || firstName };
+}
+
+function buildPayer(params: {
+  payerEmail: string;
+  payerName: string;
+  payerCpf: string;
+}) {
+  const { firstName, lastName } = splitName(params.payerName);
+  return {
+    email: params.payerEmail,
+    first_name: firstName,
+    last_name: lastName,
+    identification: {
+      type: "CPF",
+      number: params.payerCpf.replace(/\D/g, ""),
+    },
+  };
+}
+
+async function postOrder(
+  body: Record<string, unknown>,
+  idempotencyKey: string,
+  errorLabel: string,
+): Promise<MpOrder> {
+  const res = await fetch(MP_ORDERS_URL, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${process.env.MP_ACCESS_TOKEN}`,
+      "X-Idempotency-Key": idempotencyKey,
+    },
+    body: JSON.stringify(body),
+    signal: AbortSignal.timeout(12000),
+  });
+
+  if (!res.ok) {
+    const errText = await res.text();
+    throw new Error(`Mercado Pago ${errorLabel} ${res.status}: ${errText}`);
+  }
+
+  return (await res.json()) as MpOrder;
+}
+
 export async function createPixPayment(params: {
   orderCode: string;
   amount: number;
   payerEmail: string;
   payerName: string;
   payerCpf: string;
+  payerState?: string;
 }): Promise<PixPaymentResult> {
   const expiresAt = new Date(Date.now() + 30 * 60 * 1000).toISOString();
 
@@ -48,61 +142,38 @@ export async function createPixPayment(params: {
     };
   }
 
-  const [firstName, ...rest] = params.payerName.trim().split(/\s+/);
-  const lastName = rest.join(" ") || firstName;
-  const idempotencyKey = `veni-mp-pix-${params.orderCode}`;
-
-  const res = await fetch("https://api.mercadopago.com/v1/payments", {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      Authorization: `Bearer ${process.env.MP_ACCESS_TOKEN}`,
-      "X-Idempotency-Key": idempotencyKey,
-    },
-    body: JSON.stringify({
-      transaction_amount: Number(params.amount.toFixed(2)),
-      description: `Veni · Pedido ${params.orderCode}`,
-      payment_method_id: "pix",
+  const order = await postOrder(
+    {
+      type: "online",
+      processing_mode: "automatic",
+      total_amount: params.amount.toFixed(2),
       external_reference: params.orderCode,
-      date_of_expiration: expiresAt,
-      notification_url: process.env.NEXT_PUBLIC_SITE_URL
-        ? `${process.env.NEXT_PUBLIC_SITE_URL}/api/webhooks/mercadopago`
-        : undefined,
-      payer: {
-        email: params.payerEmail,
-        first_name: firstName,
-        last_name: lastName,
-        identification: {
-          type: "CPF",
-          number: params.payerCpf.replace(/\D/g, ""),
-        },
+      ...(params.payerState
+        ? { config: { location: { state_id: `BR-${params.payerState}` } } }
+        : {}),
+      payer: buildPayer(params),
+      transactions: {
+        payments: [
+          {
+            amount: params.amount.toFixed(2),
+            payment_method: { id: "pix", type: "bank_transfer" },
+            expiration_time: "PT30M",
+          },
+        ],
       },
-    }),
-    signal: AbortSignal.timeout(12000),
-  });
+    },
+    `veni-mp-pix-${params.orderCode}`,
+    "Pix",
+  );
 
-  if (!res.ok) {
-    const errText = await res.text();
-    throw new Error(`Mercado Pago Pix ${res.status}: ${errText}`);
-  }
-
-  const data = (await res.json()) as {
-    id: number | string;
-    status: string;
-    point_of_interaction?: {
-      transaction_data?: {
-        qr_code?: string;
-        qr_code_base64?: string;
-      };
-    };
-  };
+  const pm = order.transactions?.payments?.[0]?.payment_method;
 
   return {
     provider: "mercadopago",
-    providerPaymentId: String(data.id),
-    status: data.status === "approved" ? "approved" : "pending",
-    pixCode: data.point_of_interaction?.transaction_data?.qr_code || "",
-    pixQrBase64: data.point_of_interaction?.transaction_data?.qr_code_base64,
+    providerPaymentId: order.id,
+    status: normalizeOrderStatus(order),
+    pixCode: pm?.qr_code || "",
+    pixQrBase64: pm?.qr_code_base64,
     pixExpiresAt: expiresAt,
   };
 }
@@ -115,7 +186,9 @@ export async function createCardPayment(params: {
   paymentMethodId?: string;
   issuerId?: string;
   payerEmail: string;
+  payerName: string;
   payerCpf: string;
+  payerState?: string;
 }): Promise<CardPaymentResult> {
   const safeInstallments = Math.min(3, Math.max(1, params.installments || 1));
 
@@ -128,59 +201,55 @@ export async function createCardPayment(params: {
     };
   }
 
-  const res = await fetch("https://api.mercadopago.com/v1/payments", {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      Authorization: `Bearer ${process.env.MP_ACCESS_TOKEN}`,
-      "X-Idempotency-Key": `veni-mp-card-${params.orderCode}`,
-    },
-    body: JSON.stringify({
-      transaction_amount: Number(params.amount.toFixed(2)),
-      token: params.token,
-      description: `Veni · Pedido ${params.orderCode}`,
-      installments: safeInstallments,
-      payment_method_id: params.paymentMethodId,
-      issuer_id: params.issuerId,
-      external_reference: params.orderCode,
-      payer: {
-        email: params.payerEmail,
-        identification: {
-          type: "CPF",
-          number: params.payerCpf.replace(/\D/g, ""),
-        },
-      },
-    }),
-    signal: AbortSignal.timeout(12000),
-  });
-
-  if (!res.ok) {
-    const errText = await res.text();
-    throw new Error(`Mercado Pago Cartão ${res.status}: ${errText}`);
+  if (!params.paymentMethodId) {
+    throw new Error("Mercado Pago Cartão: paymentMethodId ausente");
   }
 
-  const data = (await res.json()) as { id: number | string; status: string };
+  // Orders API: issuer_id não é aceito dentro de payment_method.
+  const order = await postOrder(
+    {
+      type: "online",
+      processing_mode: "automatic",
+      total_amount: params.amount.toFixed(2),
+      external_reference: params.orderCode,
+      ...(params.payerState
+        ? { config: { location: { state_id: `BR-${params.payerState}` } } }
+        : {}),
+      payer: buildPayer(params),
+      transactions: {
+        payments: [
+          {
+            amount: params.amount.toFixed(2),
+            payment_method: {
+              id: params.paymentMethodId,
+              type: "credit_card",
+              token: params.token,
+              installments: safeInstallments,
+            },
+          },
+        ],
+      },
+    },
+    `veni-mp-card-${params.orderCode}`,
+    "Cartão",
+  );
+
   return {
     provider: "mercadopago",
-    providerPaymentId: String(data.id),
-    status:
-      data.status === "approved"
-        ? "approved"
-        : data.status === "rejected"
-          ? "rejected"
-          : "pending",
+    providerPaymentId: order.id,
+    status: normalizeOrderStatus(order),
     installments: safeInstallments,
   };
 }
 
-export async function getMercadoPagoPayment(paymentId: string): Promise<{
+export async function getMercadoPagoOrder(orderId: string): Promise<{
   id: string;
-  status: string;
+  status: NormalizedStatus;
   external_reference?: string;
 } | null> {
   if (!process.env.MP_ACCESS_TOKEN) return null;
   const res = await fetch(
-    `https://api.mercadopago.com/v1/payments/${encodeURIComponent(paymentId)}`,
+    `${MP_ORDERS_URL}/${encodeURIComponent(orderId)}`,
     {
       headers: {
         Authorization: `Bearer ${process.env.MP_ACCESS_TOKEN}`,
@@ -189,14 +258,10 @@ export async function getMercadoPagoPayment(paymentId: string): Promise<{
     },
   );
   if (!res.ok) return null;
-  const data = (await res.json()) as {
-    id: number | string;
-    status: string;
-    external_reference?: string;
-  };
+  const data = (await res.json()) as MpOrder;
   return {
     id: String(data.id),
-    status: data.status,
+    status: normalizeOrderStatus(data),
     external_reference: data.external_reference,
   };
 }

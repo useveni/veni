@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import {
-  getMercadoPagoPayment,
+  getMercadoPagoOrder,
   verifyMercadoPagoWebhook,
 } from "@/lib/mercadopago";
 import {
@@ -43,8 +43,8 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ ok: true, duplicate: true });
   }
 
-  // Reconsulta oficial na API do Mercado Pago (nunca confiar so no payload)
-  const payment = await getMercadoPagoPayment(paymentId);
+  // Reconsulta oficial na Orders API do Mercado Pago (nunca confiar so no payload)
+  const payment = await getMercadoPagoOrder(paymentId);
   if (!payment || !payment.external_reference) {
     return NextResponse.json({ ok: true });
   }

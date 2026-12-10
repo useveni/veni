@@ -210,6 +210,7 @@ export async function POST(request: NextRequest) {
         payerEmail: order.customer.email,
         payerName: order.customer.name,
         payerCpf: order.customer.cpf,
+        payerState: order.address.state,
       });
 
       order =
@@ -234,7 +235,9 @@ export async function POST(request: NextRequest) {
         paymentMethodId: payload.card?.paymentMethodId,
         issuerId: payload.card?.issuerId,
         payerEmail: order.customer.email,
+        payerName: order.customer.name,
         payerCpf: order.customer.cpf,
+        payerState: order.address.state,
       });
 
       if (cardRes.status === "rejected") {

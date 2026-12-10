@@ -1,5 +1,6 @@
 import { promises as fs } from "node:fs";
 import path from "node:path";
+import { ensureSchema, getPool, isDatabaseConfigured } from "./db";
 
 export type OrderStatus =
   | "awaiting_payment"
@@ -223,9 +224,45 @@ async function writeStore(data: StoreFile): Promise<void> {
   }
 }
 
+async function ensureSeedOrderInDb(): Promise<void> {
+  await ensureSchema();
+  const pool = getPool();
+  await pool.query(
+    `INSERT INTO orders (code, status, created_at, payload)
+     VALUES ($1, $2, $3, $4::jsonb)
+     ON CONFLICT (code) DO NOTHING`,
+    [
+      SEED_ORDER.code,
+      SEED_ORDER.status,
+      SEED_ORDER.createdAt,
+      JSON.stringify(SEED_ORDER),
+    ],
+  );
+}
+
 export async function createOrderRecord(
   input: Omit<OrderRecord, "code" | "createdAt">,
 ): Promise<OrderRecord> {
+  if (isDatabaseConfigured()) {
+    await ensureSchema();
+    const pool = getPool();
+    const seqRes = await pool.query<{ nextval: string }>(
+      "SELECT nextval('order_code_seq')",
+    );
+    const code = `VN-${seqRes.rows[0].nextval}`;
+    const order: OrderRecord = {
+      ...input,
+      code,
+      createdAt: new Date().toISOString(),
+    };
+    await pool.query(
+      `INSERT INTO orders (code, status, created_at, payload)
+       VALUES ($1, $2, $3, $4::jsonb)`,
+      [order.code, order.status, order.createdAt, JSON.stringify(order)],
+    );
+    return order;
+  }
+
   const store = await readStore();
   const nextSeq = store.lastSequence + 1;
   const code = `VN-${nextSeq}`;
@@ -242,6 +279,16 @@ export async function createOrderRecord(
 
 export async function getOrderByCode(code: string): Promise<OrderRecord | null> {
   const normalized = code.trim().toUpperCase().replace(/^#/, "");
+  if (isDatabaseConfigured()) {
+    await ensureSeedOrderInDb();
+    const pool = getPool();
+    const res = await pool.query<{ payload: OrderRecord }>(
+      "SELECT payload FROM orders WHERE UPPER(code) = $1 LIMIT 1",
+      [normalized],
+    );
+    return res.rows[0]?.payload ?? null;
+  }
+
   const store = await readStore();
   return store.orders.find((o) => o.code.toUpperCase() === normalized) ?? null;
 }
@@ -251,6 +298,24 @@ export async function updateOrderRecord(
   updater: (current: OrderRecord) => OrderRecord,
 ): Promise<OrderRecord | null> {
   const normalized = code.trim().toUpperCase().replace(/^#/, "");
+  if (isDatabaseConfigured()) {
+    await ensureSchema();
+    const pool = getPool();
+    const res = await pool.query<{ payload: OrderRecord }>(
+      "SELECT payload FROM orders WHERE UPPER(code) = $1 LIMIT 1",
+      [normalized],
+    );
+    if (!res.rows[0]) return null;
+    const updated = updater(res.rows[0].payload);
+    await pool.query(
+      `UPDATE orders
+       SET status = $2, payload = $3::jsonb
+       WHERE UPPER(code) = $1`,
+      [normalized, updated.status, JSON.stringify(updated)],
+    );
+    return updated;
+  }
+
   const store = await readStore();
   const idx = store.orders.findIndex(
     (o) => o.code.toUpperCase() === normalized,
@@ -265,6 +330,19 @@ export async function updateOrderRecord(
 export async function markDeliveryProcessed(
   deliveryId: string,
 ): Promise<boolean> {
+  if (isDatabaseConfigured()) {
+    await ensureSchema();
+    const pool = getPool();
+    const res = await pool.query(
+      `INSERT INTO processed_deliveries (delivery_id)
+       VALUES ($1)
+       ON CONFLICT (delivery_id) DO NOTHING
+       RETURNING delivery_id`,
+      [deliveryId],
+    );
+    return res.rowCount !== null && res.rowCount > 0;
+  }
+
   const store = await readStore();
   if (store.processedDeliveries.includes(deliveryId)) {
     return false;
@@ -281,6 +359,16 @@ export async function addWaitlistEmail(
   slug: string,
   email: string,
 ): Promise<void> {
+  if (isDatabaseConfigured()) {
+    await ensureSchema();
+    const pool = getPool();
+    await pool.query(
+      "INSERT INTO waitlist (slug, email) VALUES ($1, $2)",
+      [slug, email.trim().toLowerCase()],
+    );
+    return;
+  }
+
   const store = await readStore();
   store.waitlist.push({
     slug,
