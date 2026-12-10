@@ -143,18 +143,18 @@ export async function sendOrderDeliveredEmail(order: OrderRecord) {
   const subject = `Seu pedido #${order.code} foi entregue`;
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://useveni.com.br";
   const html = `
-    ${emailPreheader("Esperamos que goste da sua peça. Se precisar de troca, você tem 30 dias.")}
+    ${emailPreheader("A transportadora confirmou a entrega do seu pedido. Esperamos que goste da sua peça.")}
     <div style="font-family: Inter, Arial, sans-serif; color: #2B2925; background: #EEEAE2; padding: 32px;">
       <div style="max-width: 560px; margin: 0 auto; background: #F8F6F1; padding: 32px;">
         ${emailHeader(siteUrl)}
         <h1 style="font-family: Georgia, serif; font-weight: 400; font-size: 32px; color: #1C1B19; margin: 0 0 12px;">Pedido entregue.</h1>
         <p style="font-size: 15px; line-height: 1.6; margin: 0 0 20px;">
           A transportadora confirmou a entrega do pedido <strong>#${order.code}</strong>.
-          Esperamos que goste da sua peça. Se precisar trocar o tamanho ou tiver qualquer problema, você tem até 30 dias após o recebimento.
+          Esperamos que goste da sua peça.
         </p>
         <p style="font-size: 14px; margin: 0;">
-          <a href="${siteUrl}/trocas" style="color: #1C1B19;">Política de trocas</a> ·
-          <a href="${siteUrl}/conta" style="color: #1C1B19;">Meus pedidos</a>
+          <a href="${siteUrl}/conta" style="color: #1C1B19;">Meus pedidos</a> ·
+          <a href="${siteUrl}/trocas" style="color: #1C1B19;">Política de trocas</a>
         </p>
       </div>
     </div>
