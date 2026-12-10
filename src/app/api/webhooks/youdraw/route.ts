@@ -8,7 +8,15 @@ import {
 } from "@/lib/orders-store";
 import { verifyYouDrawWebhookSignature } from "@/lib/youdraw";
 
+interface YouDrawShipment {
+  tracking_code?: string;
+  tracking_url?: string;
+  carrier?: string;
+}
+
 interface YouDrawWebhookPayload {
+  id?: string;
+  type?: string;
   event?: string;
   external_id?: string;
   order_code?: string;
@@ -16,6 +24,17 @@ interface YouDrawWebhookPayload {
   tracking_code?: string;
   tracking_url?: string;
   carrier?: string;
+  data?: {
+    object?: string;
+    order?: {
+      id?: string;
+      external_reference?: string;
+      public_code?: string;
+      status?: string;
+      shipments?: YouDrawShipment[];
+    };
+    tracking?: YouDrawShipment;
+  };
 }
 
 export async function POST(request: NextRequest) {
@@ -44,7 +63,17 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: "JSON inválido." }, { status: 400 });
   }
 
-  const code = payload.external_id || payload.order_code;
+  const orderData = payload.data?.order;
+  const trackingData = payload.data?.tracking ?? orderData?.shipments?.[0];
+  const eventType = (
+    payload.type ||
+    payload.event ||
+    request.headers.get("x-youdraw-event") ||
+    ""
+  ).toLowerCase();
+
+  const code =
+    orderData?.external_reference || payload.external_id || payload.order_code;
   if (!code) {
     return NextResponse.json({ ok: true });
   }
@@ -54,14 +83,22 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ ok: true });
   }
 
-  const rawStatus = (payload.status || payload.event || "").toLowerCase();
+  const rawStatus = (orderData?.status || payload.status || eventType).toLowerCase();
   let nextStatus: OrderStatus = order.status;
   if (rawStatus.includes("deliver")) nextStatus = "delivered";
-  else if (rawStatus.includes("ship") || rawStatus.includes("dispatch"))
+  else if (
+    rawStatus.includes("ship") ||
+    rawStatus.includes("dispatch") ||
+    eventType === "order.tracking_updated"
+  )
     nextStatus = "shipped";
   else if (rawStatus.includes("produc") || rawStatus.includes("print"))
     nextStatus = "in_production";
   else if (rawStatus.includes("cancel")) nextStatus = "cancelled";
+
+  const trackingCode = trackingData?.tracking_code || payload.tracking_code;
+  const trackingUrl = trackingData?.tracking_url || payload.tracking_url;
+  const carrier = trackingData?.carrier || payload.carrier;
 
   const nowIso = new Date().toISOString();
   const updated = await updateOrderRecord(order.code, (cur) => ({
@@ -77,9 +114,9 @@ export async function POST(request: NextRequest) {
       nextStatus === "delivered" && !cur.deliveredAt ? nowIso : cur.deliveredAt,
     shipping: {
       ...cur.shipping,
-      carrier: payload.carrier || cur.shipping.carrier,
-      trackingCode: payload.tracking_code || cur.shipping.trackingCode,
-      trackingUrl: payload.tracking_url || cur.shipping.trackingUrl,
+      carrier: carrier || cur.shipping.carrier,
+      trackingCode: trackingCode || cur.shipping.trackingCode,
+      trackingUrl: trackingUrl || cur.shipping.trackingUrl,
     },
     fulfillment: {
       provider: cur.fulfillment?.provider || "youdraw",
